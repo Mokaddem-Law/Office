@@ -234,7 +234,33 @@ function renderFees(){ const t=cases.reduce((a,c)=>a+c.tot,0),p=cases.reduce((a,
 function unlock(){ if(pinIn.value===localStorage.getItem("mk_pin")) lock.classList.remove("active"); else toast("رمز خاطئ"); }
 function savePin(){ const p=newPin.value.trim(); if(p){localStorage.setItem("mk_pin",p);toast("🔒 تم التفعيل");}else{localStorage.removeItem("mk_pin");toast("🔓 تم الإلغاء");} }
 function exportData(){ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify({cases,laws})],{type:"application/json"})); a.download="Mokaddem_Backup.json"; a.click(); }
-function importData(e){ const r=new FileReader(); r.onload=ev=>{const d=JSON.parse(ev.target.result);if(d.cases){cases=d.cases;localStorage.setItem("mk_cases",JSON.stringify(cases));}if(d.laws){laws=d.laws;localStorage.setItem("mk_laws",JSON.stringify(laws));}refresh();toast("✅ تمت الاستعادة");}; r.readAsText(e.target.files[0]); }
+function importData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{try{const raw=ev.target.result.trim();const d=JSON.parse(raw);let c=Array.isArray(d)?d:(d.cases||d.files||d.data||d.records||[]);let l=d.laws||d.INIT_LAWS||[];let p=d.pin||d.mk_pin||"";if(c.length||l.length||p){if(c.length){cases=c;localStorage.setItem("mk_cases",JSON.stringify(cases));}if(l.length){laws=l;localStorage.setItem("mk_laws",JSON.stringify(laws));}if(p){localStorage.setItem("mk_pin",p);}if(typeof refresh==="function")refresh();if(typeof renderLaws==="function")renderLaws();toast("تم استرجاع "+c.length+" ملف بنجاح");}else{toast("الملف فارغ أو غير مدعوم");}}catch(err){toast("تعذر قراءة الملف تأكد من الصيغة");}};r.readAsText(f);}
+function importData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{try{const raw=ev.target.result.trim();const d=JSON.parse(raw);let c=Array.isArray(d)?d:(d.cases||d.files||d.data||d.records||[]);let l=d.laws||d.INIT_LAWS||[];let p=d.pin||d.mk_pin||"";if(c.length||l.length||p){if(c.length){cases=c;localStorage.setItem("mk_cases",JSON.stringify(cases));}if(l.length){laws=l;localStorage.setItem("mk_laws",JSON.stringify(laws));}if(p){localStorage.setItem("mk_pin",p);}if(typeof refresh==="function")refresh();if(typeof renderLaws==="function")renderLaws();toast("تم استرجاع "+c.length+" ملف بنجاح");}else{toast("الملف فارغ أو غير مدعوم");}}catch(err){toast("تعذر قراءة الملف تأكد من الصيغة");}};r.readAsText(f);}
+function importData(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        try {
+            const parsed = JSON.parse(e.target.result);
+            if (!parsed || typeof parsed !== 'object') {
+                throw new Error('ملف غير صالح');
+            }
+            Object.keys(parsed).forEach(key => {
+                const value = typeof parsed[key] === 'string' 
+                    ? parsed[key] 
+                    : JSON.stringify(parsed[key]);
+                localStorage.setItem(key, value);
+            });
+            alert('تم استرجاع جميع الملفات والبيانات بنجاح!');
+            location.reload();
+        } catch (err) {
+            alert('حدث خطأ أثناء قراءة الملف. تأكد من اختيار ملف النسخة الاحتياطية الصحيح.');
+        }
+    };
+    reader.readAsText(file);
+}
+
 function copyEl(id){ copyTxt(document.getElementById(id).value); }
 function copyTxt(t){ navigator.clipboard.writeText(t).then(()=>toast("📋 تم النسخ")); }
 function toast(m){ const t=document.getElementById("toast"); t.innerText=m; t.style.display="block"; setTimeout(()=>t.style.display="none",2500); }
