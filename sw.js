@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mokaddem-law-v1';
+const CACHE_NAME = 'mokaddem-law-v3';
 const ASSETS = [
   './',
   './index.html',
