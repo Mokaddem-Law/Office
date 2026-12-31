@@ -9,91 +9,87 @@
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:#1e293b;overflow-x:hidden;perspective:1200px}
 
-/* خلفية مجلس قضاء الجزائر الثابتة */
 .hero{
-  position:fixed;top:0;left:0;width:100%;height:260px;
-  background:linear-gradient(to bottom,rgba(15,23,42,0.55),rgba(15,23,42,0.88)),
+  position:fixed;top:0;left:0;width:100%;height:250px;
+  background:linear-gradient(to bottom,rgba(15,23,42,0.55),rgba(15,23,42,0.9)),
   url('https://wikimedia.org') center/cover no-repeat;
+  background-color:#1e293b;
   display:flex;flex-direction:column;justify-content:center;align-items:center;
   text-align:center;color:#fff;padding:20px;z-index:1;
 }
-.hero h1{font-size:1.5rem;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,0.6);margin-bottom:6px}
-.hero p{font-size:.95rem;color:#fcd34d;font-weight:700;background:rgba(0,0,0,0.35);padding:4px 14px;border-radius:20px}
+.hero h1{font-size:1.45rem;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,0.7);margin-bottom:6px}
+.hero p{font-size:.95rem;color:#fcd34d;font-weight:700;background:rgba(0,0,0,0.45);padding:4px 14px;border-radius:20px}
 
-/* مؤشر الاتصال بالإنترنت */
-.net{position:fixed;top:14px;left:14px;z-index:50;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px;backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(0,0,0,0.2)}
+.net{position:fixed;top:14px;left:14px;z-index:50;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px;backdrop-filter:blur(6px)}
 .net.on{background:rgba(22,101,52,.9);color:#dcfce7}
 .net.off{background:rgba(153,27,27,.9);color:#fee2e2}
 .dot{width:8px;height:8px;border-radius:50%;background:currentColor;animation:pulse 1.5s infinite}
 
-/* الورقة المنزلقة فوق الخلفية */
 .sheet{
-  position:relative;z-index:10;margin-top:215px;
+  position:relative;z-index:10;margin-top:205px;
   background:var(--bg);border-radius:28px 28px 0 0;
-  min-height:calc(100vh - 215px);padding:18px 14px 40px;
+  min-height:calc(100vh - 205px);padding:16px 12px 40px;
   box-shadow:0 -10px 30px rgba(0,0,0,0.25);
 }
 .wrap{max-width:600px;margin:0 auto}
 
-/* أزرار البوابات القضائية الثلاث */
-.portals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.portals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
 .pbtn{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
-  padding:12px 6px;border-radius:14px;color:#fff;text-decoration:none;
-  font-size:12px;font-weight:700;text-align:center;
-  box-shadow:0 4px 12px rgba(0,0,0,0.12);transition:transform .2s;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  padding:11px 4px;border-radius:14px;color:#fff;text-decoration:none;
+  font-size:11px;font-weight:700;text-align:center;line-height:1.3;
+  box-shadow:0 4px 12px rgba(0,0,0,0.12);
 }
-.pbtn:active{transform:scale(0.95)}
 .p-tadj{background:linear-gradient(135deg,#1d4ed8,#1e3a8a)}
 .p-moj{background:linear-gradient(135deg,#0f766e,#115e59)}
 .p-sc{background:linear-gradient(135deg,#334155,#0f172a)}
-.p-ico{font-size:20px}
+.p-ico{font-size:19px}
 
-/* شريط التبويبات */
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);background:#e2e8f0;padding:4px;border-radius:14px;margin-bottom:16px;gap:4px}
-.tab{background:transparent;border:none;padding:10px 4px;border-radius:10px;font-weight:700;font-size:13px;color:#475569;transition:all .3s}
-.tab.act{background:#fff;color:var(--p);box-shadow:0 2px 8px rgba(0,0,0,0.08);transform:translateY(-1px)}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);background:#e2e8f0;padding:4px;border-radius:14px;margin-bottom:14px;gap:3px}
+.tab{background:transparent;border:none;padding:9px 2px;border-radius:10px;font-weight:700;font-size:12px;color:#475569;transition:all .3s}
+.tab.act{background:#fff;color:var(--p);box-shadow:0 2px 8px rgba(0,0,0,0.08)}
 
-/* حركة تقليب الصفحات كالكتاب */
 .book-stage{position:relative;transform-style:preserve-3d;perspective:1500px}
 .sec{
-  display:none;background:var(--c);border-radius:18px;padding:16px;
+  display:none;background:var(--c);border-radius:18px;padding:15px;
   box-shadow:0 8px 24px rgba(15,23,42,0.07);
-  transform-origin:right center;
-  backface-visibility:hidden;
+  transform-origin:right center;backface-visibility:hidden;
 }
-.sec.active{
-  display:block;
-  animation:bookFlipIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
+.sec.active{display:block;animation:bookFlipIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards}
 @keyframes bookFlipIn {
-  0% { opacity:0; transform:rotateY(-35deg) translateX(-30px) scale(0.96); }
+  0% { opacity:0; transform:rotateY(-30deg) translateX(-25px) scale(0.97); }
   100% { opacity:1; transform:rotateY(0deg) translateX(0) scale(1); }
 }
 
-/* العناصر الداخلية */
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-.scard{background:#f8fafc;padding:14px;border-radius:14px;text-align:center;border:1px solid #e2e8f0}
-.scard h2{font-size:1.7rem;color:var(--p);margin-bottom:2px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.scard{background:#f8fafc;padding:12px;border-radius:14px;text-align:center;border:1px solid #e2e8f0}
+.scard h2{font-size:1.6rem;color:var(--p)}
 .scard span{font-size:12px;color:#64748b;font-weight:700}
 
-.sbar{display:flex;gap:8px;margin-bottom:14px}
-.sin{flex:1;padding:11px 14px;border:1px solid #cbd5e1;border-radius:12px;font-size:14px;outline:none}
-.badd{background:var(--p);color:#fff;border:none;padding:0 16px;border-radius:12px;font-weight:700;font-size:14px}
+.sbar{display:flex;gap:8px;margin-bottom:12px}
+.sin{flex:1;padding:10px 12px;border:1px solid #cbd5e1;border-radius:12px;font-size:13px;outline:none}
+.badd{background:var(--p);color:#fff;border:none;padding:0 14px;border-radius:12px;font-weight:700;font-size:13px}
 
-.cbox{background:#f8fafc;padding:12px;border-radius:12px;border:1px solid #e2e8f0;margin-bottom:10px}
-.bsm{padding:7px 12px;border:none;border-radius:8px;font-size:12px;font-weight:700}
+.cbox{background:#f8fafc;padding:12px;border-radius:12px;border:1px solid #e2e8f0;margin-bottom:10px;border-right:4px solid var(--p)}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;font-size:12px;color:#334155;background:#fff;padding:8px;border-radius:8px;border:1px solid #e2e8f0}
+.bsm{padding:6px 10px;border:none;border-radius:8px;font-size:12px;font-weight:700}
 .mic{background:#fef3c7;color:#b45309;border:1px solid #fcd34d}
 .mic.rec{background:#ef4444;color:#fff;animation:pulse 1s infinite}
 
-.mod{display:none;position:fixed;inset:0;background:rgba(15,23,42,0.65);z-index:100;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px)}
+.scan-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
+.scan-item{position:relative;border:1px solid #cbd5e1;border-radius:10px;overflow:hidden;background:#fff}
+.scan-item img{width:100%;height:150px;object-fit:cover;display:block}
+.scan-del{position:absolute;top:5px;left:5px;background:#ef4444;color:#fff;border:none;border-radius:50%;width:24px;height:24px;font-weight:bold}
+
+.mod{display:none;position:fixed;inset:0;background:rgba(15,23,42,0.65);z-index:100;align-items:center;justify-content:center;padding:14px;backdrop-filter:blur(4px)}
 .mod.open{display:flex}
-.mb{background:#fff;width:100%;max-width:440px;border-radius:20px;padding:20px;animation:bookFlipIn .35s ease}
-.mb h3{color:var(--p);margin-bottom:14px;font-size:1.1rem}
-.fg{margin-bottom:12px}
-.fg label{display:block;font-size:13px;font-weight:700;margin-bottom:4px;color:#334155}
-.fg input,.fg textarea,.fg select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px}
-.bo{width:100%;padding:12px;background:var(--p);color:#fff;border:none;border-radius:12px;font-weight:700;font-size:15px;margin-top:6px}
+.mb{background:#fff;width:100%;max-width:440px;border-radius:20px;padding:18px;max-height:90vh;overflow-y:auto}
+.mb h3{color:var(--p);margin-bottom:12px;font-size:1.05rem}
+.fg{margin-bottom:10px}
+.fg label{display:block;font-size:12px;font-weight:700;margin-bottom:4px;color:#334155}
+.frow{display:flex;gap:6px;align-items:center}
+.frow input{flex:1;padding:9px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px}
+.bo{width:100%;padding:11px;background:var(--p);color:#fff;border:none;border-radius:12px;font-weight:700;font-size:14px;margin-top:6px}
 .bc{width:100%;padding:10px;background:#f1f5f9;color:#475569;border:none;border-radius:12px;font-weight:700;margin-top:6px}
 @keyframes pulse{50%{opacity:.5}}
 </style>
@@ -109,13 +105,12 @@ body{background:var(--bg);color:#1e293b;overflow-x:hidden;perspective:1200px}
 
 <div class="sheet">
   <div class="wrap">
-    <!-- البوابات الثلاث مفصولة ومصححة -->
     <div class="portals">
-      <a href="https://mjustice.dz" target="_blank" class="pbtn p-tadj">
+      <a href="https://tadjrib.mjustice.dz/" target="_blank" class="pbtn p-tadj">
         <span class="p-ico">⚖️</span>
-        <span>تبادل العرائض</span>
+        <span>تبادل العرائض والمذكرات</span>
       </a>
-      <a href="https://mjustice.dz" target="_blank" class="pbtn p-moj">
+      <a href="https://www.mjustice.dz" target="_blank" class="pbtn p-moj">
         <span class="p-ico">🇩🇿</span>
         <span>وزارة العدل</span>
       </a>
@@ -125,30 +120,26 @@ body{background:var(--bg);color:#1e293b;overflow-x:hidden;perspective:1200px}
       </a>
     </div>
 
-    <!-- شريط التبويبات -->
     <div class="tabs">
       <button class="tab act" onclick="flipPage('s1', this)">الموكلون</button>
       <button class="tab" onclick="flipPage('s2', this)">الجلسات</button>
+      <button class="tab" onclick="flipPage('s5', this)">الماسح</button>
       <button class="tab" onclick="flipPage('s3', this)">المحاسبة</button>
       <button class="tab" onclick="flipPage('s4', this)">البيانات</button>
     </div>
-    <!-- منصة تقليب الصفحات كالكتاب -->
     <div class="book-stage">
-      
-      <!-- الصفحة 1: الموكلون والقضايا -->
       <div id="s1" class="sec active">
         <div class="stats">
           <div class="scard"><h2 id="cCount">0</h2><span>الموكلون</span></div>
           <div class="scard"><h2 id="fCount">0</h2><span>القضايا</span></div>
         </div>
         <div class="sbar">
-          <input type="text" id="qSearch" class="sin" placeholder="بحث بالاسم أو الرقم أو الخصم..." oninput="renderAll()">
+          <input type="text" id="qSearch" class="sin" placeholder="بحث بالاسم، رقم القضية، أو الخصم..." oninput="renderAll()">
           <button class="badd" onclick="openM('m1')">+ موكل</button>
         </div>
         <div id="cList"></div>
       </div>
 
-      <!-- الصفحة 2: الجلسات -->
       <div id="s2" class="sec">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
           <h3 style="color:var(--p)">جدول الجلسات القادمة</h3>
@@ -157,7 +148,23 @@ body{background:var(--bg);color:#1e293b;overflow-x:hidden;perspective:1200px}
         <div id="sList"></div>
       </div>
 
-      <!-- الصفحة 3: المحاسبة -->
+      <div id="s5" class="sec">
+        <h3 style="color:var(--p);margin-bottom:6px">الماسح الضوئي للعرائض والمذكرات</h3>
+        <p style="font-size:12px;color:#64748b;margin-bottom:12px">صوّر العريضة أو الوثائق لتنقيتها وتجهيزها للإرسال عبر أرضية تبادل العرائض والمذكرات</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+          <button class="bo" style="margin:0" onclick="document.getElementById('camIn').click()">📸 تصوير بالكاميرا</button>
+          <button class="bc" style="margin:0;background:#e2e8f0;color:#1e293b" onclick="document.getElementById('galIn').click()">🖼️ من المعرض</button>
+        </div>
+        <input type="file" id="camIn" accept="image/*" capture="environment" style="display:none" onchange="handleScan(event)">
+        <input type="file" id="galIn" accept="image/*" multiple style="display:none" onchange="handleScan(event)">
+        <div id="scanGrid" class="scan-grid"></div>
+        <div id="scanActions" style="display:none;margin-top:10px">
+          <button class="bo" style="background:#0f766e" onclick="downloadScannedDoc()">💾 حفظ الوثيقة الممسوحة</button>
+          <a href="https://mjustice.dz" target="_blank" class="bo" style="display:block;text-align:center;text-decoration:none;background:#1d4ed8">⚖️ فتح أرضية تبادل العرائض والمذكرات</a>
+          <button class="bc" onclick="clearScans()">🗑️ مسح الصفحات</button>
+        </div>
+      </div>
+
       <div id="s3" class="sec">
         <div id="pinLock" style="text-align:center;padding:20px 10px">
           <p style="font-weight:700;margin-bottom:10px;color:#475569">أدخل رمز الحماية لفتح المحاسبة</p>
@@ -174,90 +181,88 @@ body{background:var(--bg);color:#1e293b;overflow-x:hidden;perspective:1200px}
         </div>
       </div>
 
-      <!-- الصفحة 4: البيانات والإملاء الصوتي -->
       <div id="s4" class="sec">
-        <div class="cbox" style="background:#fffbeb;border-color:#fde68a">
+        <div class="cbox" style="background:#fffbeb;border-color:#fde68a;border-right-color:#d97706">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
             <strong style="color:#92400e;font-size:13px">الإملاء الصوتي السريع (الجزائرية)</strong>
-            <button type="button" id="vBtn" class="bsm mic" onclick="toggleVoice()">بدء التسجيل</button>
+            <button type="button" id="vBtn" class="bsm mic" onclick="dictateTo('vBox', this)">🎙️ بدء التسجيل</button>
           </div>
           <textarea id="vBox" rows="3" placeholder="اضغط على بدء التسجيل وتحدث لكتابة الملاحظات أو العرائض..." style="width:100%;padding:8px;border:1px solid #fcd34d;border-radius:8px"></textarea>
         </div>
         <div class="cbox">
-          <strong style="display:block;margin-bottom:8px;color:var(--p)">النسخ الاحتياطي للبيانات</strong>
+          <strong style="display:block;margin-bottom:8px;color:var(--p)">النسخ الاحتياطي واستعادة البيانات</strong>
           <button class="bo" onclick="exportData()">تصدير نسخة احتياطية</button>
           <button class="bc" onclick="document.getElementById('impFile').click()">استعادة نسخة سابقة</button>
           <input type="file" id="impFile" style="display:none" accept=".json" onchange="importData(event)">
         </div>
       </div>
-
     </div>
   </div>
 </div>
 
-<!-- نافذة إضافة موكل وقضية -->
 <div id="m1" class="mod">
   <div class="mb">
     <h3>إضافة موكل وقضية جديدة</h3>
-    <div class="fg"><label>اسم ولقب الموكل</label><input type="text" id="cName"></div>
-    <div class="fg"><label>رقم الهاتف</label><input type="tel" id="cPhone"></div>
-    <div class="fg"><label>الخصم</label><input type="text" id="cOpp"></div>
-    <div class="fg"><label>الجهة القضائية ورقم الملف</label><input type="text" id="cCase"></div>
-    <button class="bo" onclick="addClient()">حفظ الموكل</button>
+    <div class="fg"><label>اسم ولقب الموكل</label><div class="frow"><input type="text" id="cName"><button type="button" class="bsm mic" onclick="dictateTo('cName', this)">🎙️</button></div></div>
+    <div class="fg"><label>رقم الهاتف</label><div class="frow"><input type="tel" id="cPhone"><button type="button" class="bsm mic" onclick="dictateTo('cPhone', this)">🎙️</button></div></div>
+    <div class="fg"><label>العنوان</label><div class="frow"><input type="text" id="cAddr"><button type="button" class="bsm mic" onclick="dictateTo('cAddr', this)">🎙️</button></div></div>
+    <div class="fg"><label>رقم القضية / الملف</label><div class="frow"><input type="text" id="cNum"><button type="button" class="bsm mic" onclick="dictateTo('cNum', this)">🎙️</button></div></div>
+    <div class="fg"><label>نوع القضية والجهة القضائية</label><div class="frow"><input type="text" id="cType"><button type="button" class="bsm mic" onclick="dictateTo('cType', this)">🎙️</button></div></div>
+    <div class="fg"><label>الخصم</label><div class="frow"><input type="text" id="cOpp"><button type="button" class="bsm mic" onclick="dictateTo('cOpp', this)">🎙️</button></div></div>
+    <button class="bo" onclick="addClient()">حفظ الموكل والقضية</button>
     <button class="bc" onclick="closeM('m1')">إلغاء</button>
   </div>
 </div>
 
-<!-- نافذة إضافة جلسة -->
 <div id="m3" class="mod">
   <div class="mb">
     <h3>إضافة جلسة جديدة</h3>
-    <div class="fg"><label>الموكل / الملف</label><input type="text" id="sTitle"></div>
-    <div class="fg"><label>تاريخ الجلسة</label><input type="date" id="sDate"></div>
-    <div class="fg"><label>السبب / الإجراء</label><input type="text" id="sNote"></div>
+    <div class="fg"><label>الموكل / رقم الملف</label><div class="frow"><input type="text" id="sTitle"><button type="button" class="bsm mic" onclick="dictateTo('sTitle', this)">🎙️</button></div></div>
+    <div class="fg"><label>تاريخ الجلسة</label><div class="frow"><input type="date" id="sDate"></div></div>
+    <div class="fg"><label>السبب / الإجراء المطلوب</label><div class="frow"><input type="text" id="sNote"><button type="button" class="bsm mic" onclick="dictateTo('sNote', this)">🎙️</button></div></div>
     <button class="bo" onclick="addSession()">حفظ الجلسة</button>
     <button class="bc" onclick="closeM('m3')">إلغاء</button>
   </div>
 </div>
 
-<!-- نافذة إضافة دفعة مالية -->
 <div id="m4" class="mod">
   <div class="mb">
     <h3>تسجيل دفعة مالية</h3>
-    <div class="fg"><label>اسم الموكل</label><input type="text" id="pClient"></div>
-    <div class="fg"><label>المبلغ (دج)</label><input type="number" id="pAmount"></div>
-    <div class="fg"><label>التاريخ</label><input type="date" id="pDate"></div>
+    <div class="fg"><label>اسم الموكل</label><div class="frow"><input type="text" id="pClient"><button type="button" class="bsm mic" onclick="dictateTo('pClient', this)">🎙️</button></div></div>
+    <div class="fg"><label>المبلغ (دج)</label><div class="frow"><input type="number" id="pAmount"></div></div>
+    <div class="fg"><label>التاريخ</label><div class="frow"><input type="date" id="pDate"></div></div>
     <button class="bo" onclick="addPay()">حفظ الدفعة</button>
     <button class="bc" onclick="closeM('m4')">إلغاء</button>
   </div>
 </div>
-
 <script>
 const DB_KEY = 'mokaddem_v4';
-let db = JSON.parse(localStorage.getItem(DB_KEY)) || { pin: "1695", clients: [], sessions: [], payments: [] };
+let raw = JSON.parse(localStorage.getItem(DB_KEY)) || {};
+let db = {
+  pin: raw.pin || "1695",
+  clients: raw.clients || [],
+  sessions: raw.sessions || raw.events || raw.hearings || [],
+  payments: raw.payments || raw.fees || []
+};
 
-function saveDB() {
-  localStorage.setItem(DB_KEY, JSON.stringify(db));
-  renderAll();
+if (db.sessions.length === 0 && db.clients.length > 0) {
+  db.clients.forEach(c => {
+    (c.sessions || c.hearings || c.events || []).forEach(s => {
+      db.sessions.push({ id: Date.now() + Math.random(), title: s.title || c.name || 'جلسة', date: s.date || s.f0 || '', note: s.note || s.reason || s.f1 || '' });
+    });
+  });
 }
 
-/* حركة تقليب الصفحات كالكتاب */
+function saveDB() { localStorage.setItem(DB_KEY, JSON.stringify(db)); renderAll(); }
+
 function flipPage(id, btn) {
-  document.querySelectorAll('.sec').forEach(s => {
-    s.classList.remove('active');
-    s.style.display = 'none';
-  });
+  document.querySelectorAll('.sec').forEach(s => { s.classList.remove('active'); s.style.display = 'none'; });
   const target = document.getElementById(id);
-  if (target) {
-    target.style.display = 'block';
-    void target.offsetWidth;
-    target.classList.add('active');
-  }
+  if (target) { target.style.display = 'block'; void target.offsetWidth; target.classList.add('active'); }
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('act'));
   if (btn) btn.classList.add('act');
 }
 
-/* مؤشر الإنترنت */
 function syncNet() {
   const el = document.getElementById('net');
   if (!el) return;
@@ -275,138 +280,126 @@ function addClient() {
   const name = document.getElementById('cName').value.trim();
   if (!name) return alert('يرجى إدخال اسم الموكل');
   db.clients.unshift({
-    id: Date.now(),
-    name,
-    phone: document.getElementById('cPhone').value,
-    opp: document.getElementById('cOpp').value,
-    caseInfo: document.getElementById('cCase').value
+    id: Date.now(), name,
+    phone: document.getElementById('cPhone').value.trim(),
+    address: document.getElementById('cAddr').value.trim(),
+    caseNum: document.getElementById('cNum').value.trim(),
+    caseType: document.getElementById('cType').value.trim(),
+    opp: document.getElementById('cOpp').value.trim()
   });
-  ['cName','cPhone','cOpp','cCase'].forEach(i => document.getElementById(i).value = '');
-  saveDB();
-  closeM('m1');
+  ['cName','cPhone','cAddr','cNum','cType','cOpp'].forEach(i => document.getElementById(i).value = '');
+  saveDB(); closeM('m1');
 }
 
 function addSession() {
   const title = document.getElementById('sTitle').value.trim();
   if (!title) return alert('يرجى إدخال اسم الموكل أو الملف');
-  db.sessions.unshift({
-    id: Date.now(),
-    title,
-    date: document.getElementById('sDate').value,
-    note: document.getElementById('sNote').value
-  });
+  db.sessions.unshift({ id: Date.now(), title, date: document.getElementById('sDate').value, note: document.getElementById('sNote').value.trim() });
   ['sTitle','sDate','sNote'].forEach(i => document.getElementById(i).value = '');
-  saveDB();
-  closeM('m3');
+  saveDB(); closeM('m3');
 }
 
 function addPay() {
   const client = document.getElementById('pClient').value.trim();
   const amount = document.getElementById('pAmount').value;
   if (!client || !amount) return alert('يرجى إدخال اسم الموكل والمبلغ');
-  db.payments.unshift({
-    id: Date.now(),
-    client,
-    amount,
-    date: document.getElementById('pDate').value
-  });
+  db.payments.unshift({ id: Date.now(), client, amount, date: document.getElementById('pDate').value });
   ['pClient','pAmount','pDate'].forEach(i => document.getElementById(i).value = '');
-  saveDB();
-  closeM('m4');
+  saveDB(); closeM('m4');
 }
 
 function checkPin() {
   if (document.getElementById('pinIn').value === (db.pin || "1695")) {
     document.getElementById('pinLock').style.display = 'none';
     document.getElementById('accBody').style.display = 'block';
-  } else {
-    alert('الرمز السري غير صحيح');
-  }
+  } else alert('الرمز السري غير صحيح');
+}
+
+let scannedPages = [];
+function handleScan(e) {
+  Array.from(e.target.files).forEach(file => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const scale = Math.min(1, 1200 / img.width);
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+        const ctx = canvas.getContext('2d');
+        ctx.filter = 'grayscale(100%) contrast(145%) brightness(108%)';
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        scannedPages.push(canvas.toDataURL('image/jpeg', 0.85));
+        renderScans();
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function renderScans() {
+  document.getElementById('scanGrid').innerHTML = scannedPages.map((src, idx) => `<div class="scan-item"><img src="${src}"><button class="scan-del" onclick="scannedPages.splice(${idx},1);renderScans()">×</button></div>`).join('');
+  document.getElementById('scanActions').style.display = scannedPages.length ? 'block' : 'none';
+}
+
+function clearScans() { scannedPages = []; renderScans(); }
+
+function downloadScannedDoc() {
+  scannedPages.forEach((dataUrl, i) => {
+    const a = document.createElement('a');
+    a.href = dataUrl;
+    a.download = `عريضة_ممسوحة_${i + 1}.jpg`;
+    a.click();
+  });
+  alert('تم حفظ الصفحات الممسوحة في جهازك');
 }
 
 function renderAll() {
   const q = (document.getElementById('qSearch')?.value || '').toLowerCase();
-  const filtered = db.clients.filter(c =>
-    (c.name || '').toLowerCase().includes(q) ||
-    (c.opp || '').toLowerCase().includes(q) ||
-    (c.caseInfo || '').toLowerCase().includes(q)
-  );
+  const filtered = db.clients.filter(c => `${c.name||''} ${c.phone||''} ${c.address||c.addr||''} ${c.caseNum||c.caseInfo||''} ${c.caseType||c.type||''} ${c.opp||''}`.toLowerCase().includes(q));
   document.getElementById('cCount').textContent = db.clients.length;
-  document.getElementById('fCount').textContent = db.clients.filter(c => c.caseInfo).length;
+  document.getElementById('fCount').textContent = db.clients.filter(c => c.caseNum || c.caseInfo || c.caseType).length;
 
-  document.getElementById('cList').innerHTML = filtered.map(c => `
-    <div class="cbox">
-      <div style="display:flex;justify-content:space-between">
-        <strong style="color:var(--p)">${c.name}</strong>
-        <span style="font-size:12px;color:#64748b">${c.phone || ''}</span>
-      </div>
-      <div style="font-size:13px;color:#334155;margin-top:4px">الخصم: ${c.opp || '-'} | الملف: ${c.caseInfo || '-'}</div>
-    </div>
-  `).join('') || '<p style="text-align:center;color:#94a3b8;font-size:13px;padding:15px">لا توجد ملفات مسجلة حاليا</p>';
+  document.getElementById('cList').innerHTML = filtered.map(c => `<div class="cbox"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="color:var(--p);font-size:15px">${c.name || 'بدون اسم'}</strong><span style="font-size:12px;color:#0f766e;font-weight:700;direction:ltr">${c.phone || '-'}</span></div><div class="cgrid"><div><strong>رقم القضية:</strong> ${c.caseNum || c.caseInfo || '-'}</div><div><strong>نوعها:</strong> ${c.caseType || c.type || '-'}</div><div><strong>العنوان:</strong> ${c.address || c.addr || '-'}</div><div><strong>الخصم:</strong> ${c.opp || '-'}</div></div></div>`).join('') || '<p style="text-align:center;color:#94a3b8;padding:12px">لا توجد ملفات مسجلة</p>';
 
-  document.getElementById('sList').innerHTML = db.sessions.map(s => `
-    <div class="cbox">
-      <div style="display:flex;justify-content:space-between">
-        <strong style="color:var(--p)">${s.title}</strong>
-        <span style="font-size:12px;color:#d97706;font-weight:700">${s.date || ''}</span>
-      </div>
-      <div style="font-size:13px;color:#475569;margin-top:4px">${s.note || ''}</div>
-    </div>
-  `).join('') || '<p style="text-align:center;color:#94a3b8;font-size:13px;padding:15px">لا توجد جلسات مسجلة</p>';
+  document.getElementById('sList').innerHTML = db.sessions.map(s => `<div class="cbox" style="border-right-color:#d97706"><div style="display:flex;justify-content:space-between"><strong style="color:var(--p)">${s.title || s.client || 'جلسة'}</strong><span style="font-size:12px;color:#d97706;font-weight:700">${s.date || s.f0 || '-'}</span></div><div style="font-size:13px;color:#475569;margin-top:4px">${s.note || s.reason || s.f1 || ''}</div></div>`).join('') || '<p style="text-align:center;color:#94a3b8;padding:12px">لا توجد جلسات مسجلة</p>';
 
-  document.getElementById('pList').innerHTML = db.payments.map(p => `
-    <div class="cbox">
-      <div style="display:flex;justify-content:space-between">
-        <strong>${p.client}</strong>
-        <span style="color:#16a34a;font-weight:700">${p.amount} دج</span>
-      </div>
-      <div style="font-size:12px;color:#64748b;margin-top:2px">${p.date || ''}</div>
-    </div>
-  `).join('') || '<p style="text-align:center;color:#94a3b8;font-size:13px;padding:15px">لا توجد دفعات مسجلة</p>';
+  document.getElementById('pList').innerHTML = db.payments.map(p => `<div class="cbox" style="border-right-color:#16a34a"><div style="display:flex;justify-content:space-between"><strong>${p.client || p.name || 'موكل'}</strong><span style="color:#16a34a;font-weight:700">${p.amount || p.f0 || '0'} دج</span></div><div style="font-size:12px;color:#64748b">${p.date || p.f1 || ''}</div></div>`).join('') || '<p style="text-align:center;color:#94a3b8;padding:12px">لا توجد دفعات مسجلة</p>';
 }
 
 function exportData() {
   const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'mokaddem_backup.json';
-  a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'mokaddem_backup.json'; a.click();
 }
 
 function importData(e) {
-  const file = e.target.files[0];
-  if (!file) return;
+  const file = e.target.files[0]; if (!file) return;
   const reader = new FileReader();
   reader.onload = ev => {
     try {
       const data = JSON.parse(ev.target.result);
-      if (data.clients) { db = data; saveDB(); alert('تمت استعادة البيانات بنجاح'); }
-    } catch { alert('ملف النسخة الاحتياطية غير صالح'); }
+      db.clients = data.clients || db.clients;
+      db.sessions = data.sessions || data.events || data.hearings || db.sessions;
+      db.payments = data.payments || data.fees || db.payments;
+      if (data.pin) db.pin = data.pin;
+      saveDB(); alert('تمت استعادة البيانات بنجاح');
+    } catch { alert('ملف غير صالح'); }
   };
   reader.readAsText(file);
 }
 
-let rec, isRec = false;
-function toggleVoice() {
+let activeRec = null, activeBtn = null;
+function dictateTo(inputId, btn) {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) return alert('المتصفح لا يدعم الإملاء الصوتي');
-  const btn = document.getElementById('vBtn');
-  const box = document.getElementById('vBox');
-  if (!isRec) {
-    rec = new SR();
-    rec.lang = 'ar-DZ';
-    rec.continuous = true;
-    rec.onresult = e => {
-      let txt = '';
-      for (let i = e.resultIndex; i < e.results.length; i++) txt += e.results[i].transcript + ' ';
-      box.value += txt;
-    };
-    rec.onend = () => { isRec = false; btn.textContent = 'بدء التسجيل'; btn.classList.remove('rec'); };
-    rec.start();
-    isRec = true;
-    btn.textContent = 'إيقاف التسجيل';
-    btn.classList.add('rec');
-  } else { rec.stop(); }
+  const target = document.getElementById(inputId); if (!target) return;
+  if (activeRec) { activeRec.stop(); if (activeBtn === btn) { activeRec = null; activeBtn = null; return; } }
+  const rec = new SR(); rec.lang = 'ar-DZ'; rec.continuous = (inputId === 'vBox');
+  rec.onstart = () => { activeRec = rec; activeBtn = btn; btn.classList.add('rec'); if (inputId === 'vBox') btn.textContent = '⏹️ إيقاف'; };
+  rec.onresult = e => { let txt = ''; for (let i = e.resultIndex; i < e.results.length; i++) txt += e.results[i].transcript + ' '; target.value = (target.value ? target.value + ' ' : '') + txt.trim(); };
+  rec.onend = () => { btn.classList.remove('rec'); if (inputId === 'vBox') btn.textContent = '🎙️ بدء التسجيل'; activeRec = null; activeBtn = null; };
+  rec.start();
 }
 
 renderAll();
