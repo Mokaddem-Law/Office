@@ -2,142 +2,265 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مكتب الأستاذ مقدم أحمد للمحاماة - تيارت</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>مكتب الأستاذ مقدم أحمد للمحاماة</title>
 <style>
-:root{--p:#1e3a8a;--a:#d97706;--g:rgba(255,255,255,0.88);--t:#0f172a;--m:#475569;--d:#dc2626;--s:#16a34a}
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
-body{min-height:100vh;color:var(--t);background:linear-gradient(135deg,rgba(15,23,42,0.82),rgba(30,58,138,0.78)),url('https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Cour_de_Tiaret.jpg/1280px-Cour_de_Tiaret.jpg') center/cover fixed;padding-bottom:70px}
-.glass{background:var(--g);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.6);box-shadow:0 8px 30px rgba(0,0,0,0.18);border-radius:16px}
-header{background:rgba(15,23,42,0.88);color:#fff;padding:18px;text-align:center;border-radius:0 0 22px 22px;margin-bottom:14px}
-header h1{font-size:1.3rem;font-weight:800}
-header p{font-size:0.85rem;color:#cbd5e1;margin-top:4px}
-.links{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:850px;margin:0 auto 14px;padding:0 12px}
-.lbtn{display:flex;align-items:center;justify-content:center;gap:6px;padding:11px;text-decoration:none;color:var(--p);font-weight:700;font-size:0.85rem}
-.box{max-width:850px;margin:0 auto;padding:0 12px}
-.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px}
-.tbtn{flex:1;min-width:80px;padding:10px 6px;border:none;border-radius:12px;background:rgba(255,255,255,0.75);font-weight:700;font-size:0.85rem}
-.tbtn.on{background:var(--p);color:#fff}
-.sec{display:none}.sec.on{display:block}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:14px}
-.st{padding:12px;text-align:center}.st h3{font-size:1.25rem;color:var(--p)}.st span{font-size:0.8rem;color:var(--m)}
-.bar{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
-.inp{flex:1;min-width:170px;padding:10px 12px;border-radius:12px;border:1px solid #cbd5e1;background:#fff;font-size:0.9rem}
-.btn{padding:9px 13px;border:none;border-radius:10px;font-weight:700;font-size:0.82rem;cursor:pointer}
-.bp{background:var(--p);color:#fff}.ba{background:var(--a);color:#fff}.bs{background:var(--s);color:#fff}.bd{background:var(--d);color:#fff}.bo{background:#fff;border:1px solid #cbd5e1}
-.card{padding:14px;margin-bottom:12px}
-.chead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;border-bottom:1px solid #e2e8f0;padding-bottom:8px;margin-bottom:8px}
-.cname{font-size:1.08rem;font-weight:800;color:var(--p)}
-.cmeta{font-size:0.8rem;color:var(--m);margin-top:2px}
-.cs{background:rgba(248,250,252,0.92);border-radius:10px;padding:10px;margin-top:8px;border-right:4px solid var(--p)}
-.cstop{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px;font-weight:700;font-size:0.88rem;margin-bottom:4px}
-.bdg{padding:2px 8px;border-radius:12px;font-size:0.75rem;background:#dbeafe;color:var(--p)}
-.se{font-size:0.82rem;background:#fff;padding:6px 8px;border-radius:6px;margin-top:5px;display:flex;justify-content:space-between;align-items:center}
-.mod{display:none;position:fixed;inset:0;background:rgba(15,23,42,0.72);z-index:99;align-items:center;justify-content:center;padding:14px}
-.mod.on{display:flex}
-.mbox{width:100%;max-width:460px;max-height:88vh;overflow-y:auto;padding:16px;background:#fff;border-radius:16px}
-.fg{margin-bottom:10px}.fg label{display:block;font-size:0.8rem;font-weight:700;margin-bottom:3px}
-.fg input,.fg select,.fg textarea{width:100%;padding:9px;border-radius:8px;border:1px solid #cbd5e1;font-size:0.9rem}
+  :root {
+    --primary: #1e3a8a;
+    --dark: #0f172a;
+    --glass: rgba(255, 255, 255, 0.92);
+    --text: #1e293b;
+  }
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 0; }
+  body {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #3b5998 100%);
+    min-height: 100vh;
+    color: var(--text);
+    padding-bottom: 40px;
+  }
+  header {
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    text-align: center;
+    padding: 20px 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  header h1 { font-size: 1.35rem; margin-bottom: 5px; }
+  header p { font-size: 0.9rem; color: #cbd5e1; }
+  .container { max-width: 600px; margin: 0 auto; padding: 15px; }
+  
+  .ext-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px; }
+  .ext-btn {
+    background: var(--glass);
+    color: var(--primary);
+    text-decoration: none;
+    padding: 14px 10px;
+    border-radius: 14px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 0.95rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    transition: transform 0.2s;
+  }
+  .ext-btn:active { transform: scale(0.97); }
+
+  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 15px; }
+  .tab {
+    background: rgba(255, 255, 255, 0.85);
+    border: none;
+    padding: 12px 5px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab.active { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(30, 58, 138, 0.4); }
+
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 15px; }
+  .stat-card {
+    background: var(--glass);
+    padding: 15px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+  .stat-card h2 { font-size: 1.6rem; color: var(--primary); }
+  .stat-card span { font-size: 0.85rem; color: #64748b; }
+
+  .search-bar { display: flex; gap: 10px; margin-bottom: 15px; }
+  .btn-add {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 0 18px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .search-input {
+    flex: 1;
+    padding: 12px 15px;
+    border-radius: 12px;
+    border: 2px solid rgba(255,255,255,0.5);
+    background: var(--glass);
+    font-size: 0.95rem;
+    outline: none;
+  }
+
+  .sec { display: none; animation: fadeIn 0.25s ease; }
+  .sec.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--glass);
+    border-radius: 14px;
+    padding: 15px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+  .card-title { font-weight: bold; font-size: 1.05rem; color: var(--primary); }
+  .badge { background: #e0e7ff; color: var(--primary); padding: 3px 8px; border-radius: 6px; font-size: 0.8rem; }
+  .actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  .btn-sm { padding: 6px 10px; border: none; border-radius: 8px; font-size: 0.8rem; font-weight: bold; cursor: pointer; }
+  .btn-blue { background: #dbeafe; color: #1e40af; }
+  .btn-green { background: #dcfce7; color: #166534; }
+  .btn-red { background: #fee2e2; color: #991b1b; }
+
+  .mod {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+  }
+  .mod.open { display: flex; }
+  .mb {
+    background: #fff;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 16px;
+    padding: 20px;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .mb h3 { margin-bottom: 15px; color: var(--primary); text-align: center; }
+  .fg { margin-bottom: 12px; }
+  .fg label { display: block; margin-bottom: 5px; font-size: 0.85rem; font-weight: bold; }
+  .fg input, .fg select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; }
+  .bo { width: 100%; padding: 12px; background: var(--primary); color: #fff; border: none; border-radius: 10px; font-weight: bold; font-size: 1rem; margin-top: 5px; cursor: pointer; }
+  .bc { width: 100%; padding: 10px; background: #f1f5f9; color: #475569; border: none; border-radius: 10px; font-weight: bold; margin-top: 8px; cursor: pointer; }
 </style>
 </head>
 <body>
+
 <header>
-<h1>مكتب الأستاذ مقدم أحمد للمحاماة</h1>
-<p>محام لدى المجلس - تيارت</p>
+  <h1>مكتب الأستاذ مقدم أحمد للمحاماة</h1>
+  <p>محام لدى المجلس - تيارت</p>
 </header>
-<div class="links">
-<a href="https://e-nyaba.mjustice.dz/" target="_blank" class="glass lbtn">🏛️ بوابة وزارة العدل</a>
-<a href="https://e-cours.mjustice.dz/" target="_blank" class="glass lbtn">⚖️ تبادل العرائض</a>
+
+<div class="container">
+  <div class="ext-links">
+    <a href="https://mjustice.dz" target="_blank" class="ext-btn">⚖️ تبادل العرائض</a>
+    <a href="https://mjustice.dz" target="_blank" class="ext-btn">🏛️ بوابة وزارة العدل</a>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="go('sec-cl', this)">الموكلون</button>
+    <button class="tab" onclick="go('sec-se', this)">الجلسات</button>
+    <button class="tab" onclick="go('sec-ac', this)">المحاسبة</button>
+    <button class="tab" onclick="go('sec-bk', this)">النسخ الاحتياطي</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card"><h2 id="st-cs">0</h2><span>القضايا</span></div>
+    <div class="stat-card"><h2 id="st-cl">0</h2><span>الموكلون</span></div>
+  </div>
+
+  <!-- قسم الموكلين -->
+  <div id="sec-cl" class="sec active">
+    <div class="search-bar">
+      <button class="btn-add" onclick="om('m-cl')">+ موكل</button>
+      <input type="text" id="q" class="search-input" placeholder="بحث بالاسم أو الرقم أو الخصم..." oninput="draw()">
+    </div>
+    <div id="list-cl"></div>
+  </div>
+
+  <!-- قسم الجلسات -->
+  <div id="sec-se" class="sec">
+    <div id="list-se"></div>
+  </div>
+
+  <!-- قسم المحاسبة -->
+  <div id="sec-ac" class="sec">
+    <div id="ac-lock" class="card" style="text-align:center;">
+      <p style="margin-bottom:10px; font-weight:bold;">قسم محمي برمز سري</p>
+      <input type="password" id="pin-in" placeholder="أدخل الرمز السري" style="padding:10px; border-radius:8px; border:1px solid #ccc; text-align:center; width:150px; margin-bottom:10px;"><br>
+      <button class="btn-add" style="padding:10px 25px;" onclick="unlk()">فتح المحاسبة</button>
+    </div>
+    <div id="ac-body" style="display:none;">
+      <div class="card" style="text-align:center; background:#eff6ff;">
+        <h3>إجمالي المداخيل: <span id="tot-paid">0</span> دج</h3>
+        <p style="color:#64748b; font-size:0.9rem;">الباقي للتحصيل: <span id="tot-rem">0</span> دج</p>
+      </div>
+      <div id="list-ac"></div>
+    </div>
+  </div>
+
+  <!-- قسم النسخ الاحتياطي -->
+  <div id="sec-bk" class="sec">
+    <div class="card">
+      <h3 style="margin-bottom:10px; color:var(--primary);">حفظ واسترجاع البيانات</h3>
+      <p style="font-size:0.85rem; color:#64748b; margin-bottom:15px;">احفظ نسخة من بياناتك دورياً أو الصق نص النسخة السابقة لاسترجاع ملفاتك.</p>
+      <button class="bo" onclick="expData()">نسخ البيانات إلى الحافظة</button>
+      <div class="fg" style="margin-top:15px;">
+        <label>لصق كود النسخة الاحتياطية للاسترجاع:</label>
+        <input type="text" id="imp-txt" placeholder="الصق النص هنا...">
+      </div>
+      <button class="bo" style="background:#166534;" onclick="impData()">استرجاع البيانات الآن</button>
+    </div>
+  </div>
 </div>
-<div class="box">
-<div class="tabs">
-<button class="tbtn on" onclick="go('cl',this)">الموكلون</button>
-<button class="tbtn" onclick="go('se',this)">الجلسات</button>
-<button class="tbtn" onclick="go('ac',this)">المحاسبة</button>
-<button class="tbtn" onclick="go('bk',this)">النسخ الاحتياطي</button>
+
+<!-- نافذة إضافة موكل -->
+<div id="m-cl" class="mod">
+  <div class="mb">
+    <h3>إضافة موكل جديد</h3>
+    <div class="fg"><label>الاسم واللقب</label><input type="text" id="cl-n"></div>
+    <div class="fg"><label>رقم الهاتف</label><input type="tel" id="cl-p"></div>
+    <button class="bo" onclick="addCl()">حفظ الموكل</button>
+    <button class="bc" onclick="cm('m-cl')">إلغاء</button>
+  </div>
 </div>
-<div id="t-cl" class="sec on">
-<div class="stats">
-<div class="glass st"><h3 id="n-cl">0</h3><span>الموكلون</span></div>
-<div class="glass st"><h3 id="n-cs">0</h3><span>القضايا</span></div>
+
+<!-- نافذة إضافة قضية -->
+<div id="m-cs" class="mod">
+  <div class="mb">
+    <h3>إضافة قضية جديدة</h3>
+    <input type="hidden" id="cs-cid">
+    <div class="fg"><label>الجهة القضائية</label><input type="text" id="cs-c" placeholder="مثال: محكمة تيارت - القسم المدني"></div>
+    <div class="fg"><label>الخصم</label><input type="text" id="cs-o"></div>
+    <div class="fg"><label>الموضوع</label><input type="text" id="cs-s"></div>
+    <div class="fg"><label>الأتعاب (دج)</label><input type="number" id="cs-f" value="0"></div>
+    <button class="bo" onclick="addCs()">حفظ القضية</button>
+    <button class="bc" onclick="cm('m-cs')">إلغاء</button>
+  </div>
 </div>
-<div class="bar">
-<input type="text" id="srch" class="inp" placeholder="بحث بالاسم أو الرقم أو الخصم..." oninput="draw()">
-<button class="btn bp" onclick="om('m-cl')">+ موكل</button>
+
+<!-- نافذة إضافة جلسة -->
+<div id="m-se" class="mod">
+  <div class="mb">
+    <h3>جلسة جديدة</h3>
+    <input type="hidden" id="se-csid">
+    <div class="fg"><label>التاريخ</label><input type="date" id="se-d"></div>
+    <div class="fg"><label>السبب / الإجراء</label><input type="text" id="se-r" placeholder="مثال: لتقديم المذكرات"></div>
+    <button class="bo" onclick="addSe()">حفظ الجلسة</button>
+    <button class="bc" onclick="cm('m-se')">إلغاء</button>
+  </div>
 </div>
-<div id="l-cl"></div>
+
+<!-- نافذة تسجيل دفعة -->
+<div id="m-pa" class="mod">
+  <div class="mb">
+    <h3>تسجيل دفعة مالية</h3>
+    <input type="hidden" id="pa-csid">
+    <div class="fg"><label>المبلغ (دج)</label><input type="number" id="pa-a"></div>
+    <div class="fg"><label>التاريخ</label><input type="date" id="pa-d"></div>
+    <div class="fg"><label>ملاحظة</label><input type="text" id="pa-n"></div>
+    <button class="bo" onclick="addPa()">حفظ الدفعة</button>
+    <button class="bc" onclick="cm('m-pa')">إلغاء</button>
+  </div>
 </div>
-<div id="t-se" class="sec">
-<div class="glass card"><h3 style="color:var(--p);margin-bottom:10px">أجندة الجلسات</h3><div id="l-se"></div></div>
-</div>
-<div id="t-ac" class="sec">
-<div id="lk" class="glass card" style="text-align:center">
-<h3>قسم محمي برمز سري</h3>
-<input type="password" id="pin" placeholder="****" style="padding:9px;border-radius:8px;border:1px solid #cbd5e1;text-align:center;margin:10px 0;width:140px"><br>
-<button class="btn bp" onclick="unlk()">دخول</button>
-</div>
-<div id="ac-in" style="display:none">
-<div class="stats">
-<div class="glass st"><h3 id="f1">0</h3><span>الإجمالي</span></div>
-<div class="glass st"><h3 id="f2" style="color:var(--s)">0</h3><span>المقبوض</span></div>
-<div class="glass st"><h3 id="f3" style="color:var(--d)">0</h3><span>المتبقي</span></div>
-</div>
-<div id="l-ac"></div>
-</div>
-</div>
-<div id="t-bk" class="sec">
-<div class="glass card">
-<h3 style="color:var(--p);margin-bottom:8px">1. حفظ نسخة احتياطية</h3>
-<button class="btn bp" onclick="dl()">تنزيل ملف</button>
-<button class="btn bo" onclick="cp()">نسخ النص</button>
-</div>
-<div class="glass card">
-<h3 style="color:var(--p);margin-bottom:8px">2. استعادة البيانات</h3>
-<input type="file" onchange="up(event)" style="margin-bottom:10px;width:100%">
-<textarea id="tbk" rows="4" class="inp" style="width:100%;margin-bottom:8px" placeholder="أو الصق نص النسخة هنا..."></textarea>
-<button class="btn bs" onclick="pa()">استعادة من النص</button>
-</div>
-</div>
-</div>
-<div id="m-cl" class="mod"><div class="mbox">
-<h3>موكل جديد</h3>
-<div class="fg"><label>الاسم واللقب</label><input id="cn"></div>
-<div class="fg"><label>الهاتف</label><input id="cp"></div>
-<div class="fg"><label>العنوان</label><input id="ca"></div>
-<div class="fg"><label>ملاحظات</label><textarea id="cno"></textarea></div>
-<button class="btn bo" onclick="cm('m-cl')">إلغاء</button> <button class="btn bp" onclick="addCl()">حفظ</button>
-</div></div>
-<div id="m-cs" class="mod"><div class="mbox">
-<h3>قضية جديدة</h3><input type="hidden" id="cid">
-<div class="fg"><label>الصفة</label><select id="csr"><option>مدعي</option><option>مدعى عليه</option><option>مستأنف</option><option>مستأنف عليه</option><option>طرف مدني</option><option>متهم</option></select></div>
-<div class="fg"><label>رقم القضية</label><input id="csn"></div>
-<div class="fg"><label>الجهة القضائية</label><input id="csc"></div>
-<div class="fg"><label>الخصم</label><input id="cso"></div>
-<div class="fg"><label>الموضوع</label><input id="css"></div>
-<div class="fg"><label>الأتعاب (دج)</label><input type="number" id="csf" value="0"></div>
-<button class="btn bo" onclick="cm('m-cs')">إلغاء</button> <button class="btn bp" onclick="addCs()">حفظ</button>
-</div></div>
-<div id="m-se" class="mod"><div class="mbox">
-<h3>جلسة جديدة</h3><input type="hidden" id="scid"><input type="hidden" id="scsid">
-<div class="fg"><label>التاريخ</label><input type="date" id="sed"></div>
-<div class="fg"><label>السبب</label><input id="ser"></div>
-<button class="btn bo" onclick="cm('m-se')">إلغاء</button> <button class="btn bp" onclick="addSe()">حفظ</button>
-</div></div>
-<div id="m-pa" class="mod"><div class="mbox">
-<h3>تسجيل دفعة</h3><input type="hidden" id="pcid"><input type="hidden" id="pcsid">
-<div class="fg"><label>المبلغ</label><input type="number" id="paa"></div>
-<div class="fg"><label>التاريخ</label><input type="date" id="pad"></div>
-<div class="fg"><label>ملاحظة</label><input id="pan"></div>
-<button class="btn bo" onclick="cm('m-pa')">إلغاء</button> <button class="btn bs" onclick="addPa()">حفظ</button>
-</div></div>
+
 <script>
-const DEF={"pin":"1695","clients":[{"id":"cl_1798566198346","name":"مسمولي يمينة","phone":"0671644188","address":"حي 405 سكن، رقم 59، تيارت","notes":"دعوى خروج من الشيوع","cases":[{"id":"cs_1798566292227","role":"مدعي","number":"26/04220","court":"محكمة تيارت، القسم العقاري","opponent":"ورثة بونوة احمد","subject":"خروج من الشيوع","totalFee":50000,"sessions":[{"date":"2026-11-02","reason":"الجلسة الأولى"},{"date":"2026-11-02","reason":"لدفع التكليف + ملف الموضوع"},{"date":"2026-11-09","reason":"لطرح ملف الموضوع"},{"date":"2026-11-16","reason":"لجواب المدعى عليهم"},{"date":"2026-11-23","reason":"طلب نسخة من جواب الخصم ونجيب"},{"date":"2026-11-30","reason":"لجوابنا"},{"date":"2026-12-07","reason":"لجواب المدعى عليهم"},{"date":"2026-12-14","reason":"لنفس الغرض"},{"date":"2027-01-04","reason":"لجوابنا"}],"payments":[{"amount":50000,"date":"2026-12-29","note":""}]}]},{"id":"cl_1798565490294","name":"العربي علي","phone":"0699600501","address":"حي التفاح 2، رقم 124، تيارت","notes":"تصريح لدى الضمان الاجتماعي والتعويض","cases":[{"id":"cs_1798565665919","role":"مدعي","number":"26/04412","court":"محكمة تيارت، القسم الاجتماعي","opponent":"سارل دياق نزر سكانليب","subject":"التصريح بالمدفعية لدى الضمان الاجتماعي والتعويض عن الساعات الاضافية","totalFee":20000,"sessions":[{"date":"2026-10-18","reason":"الجلسة الأولى"},{"date":"2026-10-18","reason":"لدفع التكليف + ملف الموضوع"},{"date":"2026-11-08","reason":"لجواب الخصم"},{"date":"2026-11-29","reason":"لجوابنا"},{"date":"2026-12-13","reason":"لنفس الغرض"},{"date":"2026-12-27","reason":"لجواب الخصم"},{"date":"2027-01-10","reason":"مداولة"}],"payments":[]}]},{"id":"cl_1798565143165","name":"عباس فريد","phone":"0663688920","address":"عين مريم، بلدية بوشقيف، تيارت","notes":"دعوى طلاق + امر معاينة واستجواب","cases":[{"id":"cs_1798565285895","role":"مستأنف","number":"في انتظار الجدولة","court":"مجلس قضاء تيارت، غرفة شؤون الاسرة","opponent":"صحراوي هجيرة","subject":"استئناف الجوانب المادية لدعوة طلاق مع اسناد الحضانة للاب","totalFee":30000,"sessions":[],"payments":[]}]},{"id":"cl_1798564589228","name":"سايبي صحراوي","phone":"0676827823","address":"دوار الشريطة، تيارت","notes":"ضحية تعدي على ملكية عقارية والتهديد","cases":[{"id":"cs_1798564714755","role":"طرف مدني","number":"26/08027","court":"محكمة تيارت، قسم الجنح","opponent":"جليل عدة ومن معه","subject":"التهديد/ التعدي على الملكية العقارية","totalFee":20000,"sessions":[{"date":"2027-01-12","reason":"الجلسة الأولى"}],"payments":[]}]},{"id":"cl_1798563910167","name":"دبوز مجيد","phone":"0557645297","address":"شارع النقيب بوسيف، رقم 10، تيارت","notes":"مرجع في دعوى استئناف الخصم عن التصريح لدى الضمان الاجتماعي","cases":[{"id":"cs_1798564129787","role":"مستأنف","number":"26/01588","court":"مجلس قضاء تيارت الغرفة الاجتماعية","opponent":"حجاج فضيلة","subject":"رجوع الدعوى بعد التحقيق","totalFee":20000,"sessions":[{"date":"2026-10-11","reason":"الجلسة الأولى"},{"date":"2026-10-11","reason":"لدفع التكليف + ملف الموضوع"},{"date":"2026-11-08","reason":"لجواب المرجع ضدها + ايداع ملف الموضوع في الامانة"},{"date":"2026-11-15","reason":"لجوابنا"},{"date":"2026-11-22","reason":"لجواب المرجع ضدها"},{"date":"2026-12-06","reason":"في التقرير"},{"date":"2026-12-13","reason":"مرافعة"},{"date":"2026-12-20","reason":"مداولة"},{"date":"2026-12-27","reason":"تستمر في المداولة"},{"date":"2027-01-03","reason":"تستمر في المداولة"}],"payments":[]}]},{"id":"cl_1798563291781","name":"مزوزي بن عيسى","phone":"0670861728","address":"دوار الجعادرية، بلدية مشرع الصفا، تيارت","notes":"دعوى تعويض","cases":[{"id":"cs_1798563430720","role":"مدعي","number":"26/00825","court":"محكمة زمورة","opponent":"كفيف حراث وبلبية قويدر","subject":"تعويض عن إتلاف جرار","totalFee":50000,"sessions":[{"date":"2026-11-12","reason":"الجلسة الأولى"},{"date":"2026-11-12","reason":"لدفع التكليف + ملف الموضوع"},{"date":"2026-11-19","reason":"لنفس الغرض"},{"date":"2026-12-03","reason":"لجواب المدعى عليهم"},{"date":"2026-12-10","reason":"لجواب المدعى عليهم والمدعي"},{"date":"2026-12-17","reason":"لنفس الغرض"},{"date":"2026-12-31","reason":"مداولة"}],"payments":[]}]},{"id":"cl_1798562619040","name":"سوفاق عبد القادر","phone":"0673770806","address":"بواد فل،بلدية السبعين، تيارت","notes":"مرجع في قضية خروج من الشيوع","cases":[{"id":"cs_1798562740169","role":"مدعي","number":"26/00885","court":"محكمة مهدية","opponent":"سوفاج محمد ومن معه","subject":"خروج من الشيوع","totalFee":40000,"sessions":[{"date":"2026-10-25","reason":"الجلسة الأولى"},{"date":"2026-11-15","reason":"لدفع التكليف + ملف الموضوع"},{"date":"2026-12-06","reason":"لاداعي ملف الموضوع"},{"date":"2026-12-20","reason":"لجواب الخصم"},{"date":"2027-01-03","reason":"لجوابنا"}],"payments":[{"amount":40000,"date":"2026-10-18","note":""}]}]},{"id":"cl_1798562268362","name":"شواوطي ياسين","phone":"0673770806","address":"بلدية توسنينة،تيارت","notes":"في التحقيق عن جنحة ابعاد قاصر وتحريض على فساد الأخلاق مرتبطة بجناية اغتصاب","cases":[{"id":"cs_1798562376179","role":"متهم","number":"51/2026","court":"محكمة السوقر","opponent":"جربوع رانية","subject":"ابعاد قاصر","totalFee":100000,"sessions":[{"date":"2026-12-15","reason":"للسماع في الموضوع"},{"date":"2027-01-05","reason":"الجلسة الأولى"}],"payments":[]}]},{"id":"cl_1798561936253","name":"بوصرة عبد القادر","phone":"0696724089","address":"حي 95 قطعة،سي الحواس، بلدية السبعين، تيارت","notes":"دعوى حصر تركة. قسمتها","cases":[{"id":"cs_1798562040916","role":"مدعي","number":"26/01098","court":"محكمة مهدية","opponent":"سبكي فاطيمة","subject":"حصر تركة وقسمتها","totalFee":20000,"sessions":[{"date":"2026-12-28","reason":"الجلسة الأولى"}],"payments":[{"amount":2000,"date":"2026-12-29","note":""}]}]},{"id":"cl_1798534519886","name":"ورثة خالدي ساعد","phone":"0671525777","address":"مهدية","notes":"استئناف عقاري","cases":[{"id":"cs_1798561570840","role":"مستأنف","number":"26/01090","court":"مجلس قضاء تيسمسيلت. غرفة عقارية","opponent":"مختاري احمد","subject":"ابطال عقد بيع عقار عرفي","totalFee":60000,"sessions":[{"date":"2027-01-04","reason":"الجلسة الأولى"}],"payments":[{"amount":60000,"date":"2026-12-29","note":""}]}]}]};
-const K='mokaddem_v4';let db=JSON.parse(localStorage.getItem(K)||'null')||DEF;let un=false;
-function sv(){localStorage.setItem(K,JSON.stringify(db));draw()}
-function go(t,b){document.querySelectorAll('.sec').forEach(x=>x.classList.remove('on'));document.querySelectorAll('.tbtn').forEach(x=>x.classList.remove('on'));document.getElementById('t-'+t).classList.add('on');b.classList.add('on');draw()}
-function draw(){const q=document.getElementById('srch').value.toLowerCase(),el=document.getElementById('l-cl');el.innerHTML='';let tc=0;db.clients.forEach(c=>tc+=(c.cases||[]).length);document.getElementById('n-cl').textContent=db.clients.length;document.getElementById('n-cs').textContent=tc;db.clients.filter(c=>c.name.toLowerCase().includes(q)||(c.cases||[]).some(x=>x.number.toLowerCase().includes(q)||x.opponent.toLowerCase().includes(q))).forEach(c=>{let ch='';(c.cases||[]).forEach(x=>{let sh='';(x.sessions||[]).forEach((s,i)=>{sh+='<div class="se"><span><b style="color:var(--a)">'+s.date+'</b> '+s.reason+'</span><button class="btn bd" style="padding:2px 6px" onclick="dSe(\''+c.id+'\',\''+x.id+'\','+i+')">x</button></div>'});ch+='<div class="cs"><div class="cstop"><span>'+x.number+' ('+x.court+')</span><span class="bdg">'+x.role+'</span></div><div style="font-size:0.84rem;margin-bottom:6px"><b>الخصم:</b> '+x.opponent+' | <b>الموضوع:</b> '+x.subject+'</div><button class="btn ba" style="padding:4px 8px" onclick="oSe(\''+c.id+'\',\''+x.id+'\')">+ جلسة</button> <button class="btn bd" style="padding:4px 8px" onclick="dCs(\''+c.id+'\',\''+x.id+'\')">حذف</button>'+sh+'</div>'});el.innerHTML+='<div class="glass card"><div class="chead"><div><div class="cname">'+c.name+'</div><div class="cmeta">📞 '+c.phone+' | 📍 '+c.address+'</div><div class="cmeta" style="color:var(--p)">'+c.notes+'</div></div><div><button class="btn bp" style="padding:5px 8px" onclick="oCs(\''+c.id+'\')">+ قضية</button> <button class="btn bd" style="padding:5px 8px" onclick="dCl(\''+c.id+'\')">حذف</button></div></div>'+ch+'</div>'});let aS=[];db.clients.forEach(c=>(c.cases||[]).forEach(x=>(x.sessions||[]).forEach(s=>aS.push({d:s.date,r:s.reason,n:c.name,num:x.number,ct:x.court}))));aS.sort((a,b)=>new Date(b.d)-new Date(a.d));document.getElementById('l-se').innerHTML=aS.map(s=>'<div class="se" style="border-right:3px solid var(--a)"><div><b>'+s.d+' - '+s.n+'</b><br>'+s.num+' ('+s.ct+') - '+s.r+'</div></div>').join('');if(un){let tf=0,pf=0;const al=document.getElementById('l-ac');al.innerHTML='';db.clients.forEach(c=>(c.cases||[]).forEach(x=>{const f=Number(x.totalFee)||0,p=(x.payments||[]).reduce((a,b)=>a+Number(b.amount),0);tf+=f;pf+=p;al.innerHTML+='<div class="glass card" style="display:flex;justify-content:space-between;align-items:center"><div><b>'+c.name+' ('+x.number+')</b><br><small>الأتعاب: '+f+' | المدفوع: '+p+' | المتبقي: '+(f-p)+'</small></div><button class="btn bs" onclick="oPa(\''+c.id+'\',\''+x.id+'\')">+ دفعة</button></div>'}));document.getElementById('f1').textContent=tf+' دج';document.getElementById('f2').textContent=pf+' دج';document.getElementById('f3').textContent=(tf-pf)+' دج'}}
-function unlk(){if(document.getElementById('pin').value===db.pin){un=true;document.getElementById('lk').style.display='none';document.getElementById('ac-in').style.display='block';draw()}else alert('رمز خاطئ')}
-function om(id){document.getElementById(id).classList.add('on')}function cm(id){document.getElementById(id).classList.remove('on')}
-function addCl(){const n=document.getElementById('cn').value.trim();if(!n)return;db.clients.unshift({id:'cl_'+Date.now(),name:n,phone:document.getElementById('cp').value,address:document.getElementById('ca').value,notes:document.getElementById('cno').value,cases:[]});cm('m-cl');sv()}
-function dCl(id){if(confirm('حذف؟')){db.clients=db.clients.filter(c=>c.id!==id);sv()}}
-function oCs(cid){document.getElementById('cid').value=cid;om('m-cs')}
+const DEF = { pin: "1695", clients: [] };
+const K = 'mokaddem_v4';
