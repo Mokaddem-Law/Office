@@ -5,102 +5,250 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>مكتب الأستاذ مقدم أحمد للمحاماة</title>
 <style>
-:root{--p:#1e3a8a;--g:rgba(255,255,255,.94);--t:#1e293b}
+:root{--p:#1e3a8a;--g:#d97706;--bg:#f1f5f9;--c:rgba(255,255,255,0.92)}
 *{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif;margin:0;padding:0}
-body{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 50%,#3b5998 100%);min-height:100vh;color:var(--t);padding-bottom:40px}
-header{background:rgba(15,23,42,.88);color:#fff;text-align:center;padding:20px 15px;border-bottom:1px solid rgba(255,255,255,.1)}
-header h1{font-size:1.35rem;margin-bottom:5px}header p{font-size:.9rem;color:#cbd5e1}
-.c{max-width:600px;margin:0 auto;padding:15px}
-.lk,.st{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:15px}
-.eb{background:var(--g);color:var(--p);text-decoration:none;padding:14px 10px;border-radius:14px;text-align:center;font-weight:700;font-size:.95rem;box-shadow:0 4px 15px rgba(0,0,0,.15)}
-.tb{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:15px}
-.t{background:rgba(255,255,255,.85);border:none;padding:12px 5px;border-radius:12px;font-weight:700;font-size:.85rem;color:var(--t);cursor:pointer}
-.t.a{background:var(--p);color:#fff}
-.sc{background:var(--g);padding:15px;border-radius:14px;text-align:center}
-.sc h2{font-size:1.6rem;color:var(--p)}.sc span{font-size:.85rem;color:#64748b}
-.sb{display:flex;gap:10px;margin-bottom:15px}
-.ba{background:var(--p);color:#fff;border:none;padding:0 18px;border-radius:12px;font-weight:700;font-size:.95rem;cursor:pointer;white-space:nowrap}
-.si{flex:1;padding:12px 15px;border-radius:12px;border:2px solid rgba(255,255,255,.5);background:var(--g);font-size:.95rem;outline:none}
-.s{display:none}.s.a{display:block}
-.cd{background:var(--g);border-radius:14px;padding:15px;margin-bottom:12px;box-shadow:0 4px 12px rgba(0,0,0,.1)}
-.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;border-bottom:1px solid #e2e8f0;padding-bottom:8px}
-.ct{font-weight:700;font-size:1.05rem;color:var(--p)}.bg{background:#e0e7ff;color:var(--p);padding:3px 8px;border-radius:6px;font-size:.8rem}
-.ac{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
-.bs{padding:6px 10px;border:none;border-radius:8px;font-size:.8rem;font-weight:700;cursor:pointer}
-.bb{background:#dbeafe;color:#1e40af}.bgr{background:#dcfce7;color:#166534}.br{background:#fee2e2;color:#991b1b}
-.bx{background:#f8fafc;padding:10px;border-radius:8px;margin-top:8px;border-right:3px solid var(--p)}
-.m{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(15,23,42,.75);z-index:100;align-items:center;justify-content:center;padding:15px}
-.m.o{display:flex}.mb{background:#fff;width:100%;max-width:420px;border-radius:16px;padding:20px;max-height:90vh;overflow-y:auto}
+body{background:var(--bg);color:#1e293b;padding-bottom:50px}
+.hero{position:fixed;top:0;left:0;width:100%;height:260px;background:linear-gradient(to bottom,rgba(15,23,42,0.45),rgba(15,23,42,0.95)),url('https://wikimedia.org') center/cover no-repeat;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff;padding:20px}
+.net{position:fixed;top:14px;left:14px;z-index:50;padding:6px 12px;border-radius:20px;font-size:.78rem;font-weight:700;display:flex;align-items:center;gap:6px;backdrop-filter:blur(8px);box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.net.on{background:rgba(22,101,52,.88);color:#dcfce7}
+.net.off{background:rgba(153,27,27,.88);color:#fee2e2}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+.hero h1{font-size:1.45rem;margin-bottom:6px;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.hero p{font-size:.95rem;color:#fcd34d;font-weight:600}
+.sheet{position:relative;z-index:10;margin-top:215px;background:var(--bg);border-radius:28px 28px 0 0;padding:20px 15px;min-height:calc(100vh - 215px);box-shadow:0 -10px 30px rgba(0,0,0,.25)}
+.wrap{max-width:600px;margin:0 auto}
+.portals{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.pbtn{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;text-decoration:none;padding:14px 10px;border-radius:16px;text-align:center;font-weight:700;font-size:.9rem;box-shadow:0 4px 12px rgba(30,58,138,.25);display:flex;align-items:center;justify-content:center;gap:6px}
+.pbtn.sc{background:linear-gradient(135deg,#0f172a,#334155)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px;background:#e2e8f0;padding:5px;border-radius:16px}
+.tab{background:transparent;border:none;padding:11px 4px;border-radius:12px;font-weight:700;font-size:.82rem;color:#475569;cursor:pointer;transition:.25s}
+.tab.act{background:#fff;color:var(--p);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.scard{background:var(--c);padding:14px;border-radius:16px;text-align:center;border:1px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.04)}
+.scard h2{font-size:1.6rem;color:var(--p)}.scard span{font-size:.82rem;color:#64748b;font-weight:600}
+.sbar{display:flex;gap:10px;margin-bottom:15px}
+.badd{background:var(--p);color:#fff;border:none;padding:0 18px;border-radius:14px;font-weight:700;font-size:.95rem;cursor:pointer;white-space:nowrap}
+.sin{flex:1;padding:12px 15px;border-radius:14px;border:1px solid #cbd5e1;background:#fff;font-size:.95rem;outline:none}
+.sec{display:none;animation:up .3s ease}.sec.act{display:block}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.card{background:#fff;border-radius:16px;padding:15px;margin-bottom:12px;box-shadow:0 4px 15px rgba(0,0,0,.05)}
+.chead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;border-bottom:1px solid #f1f5f9;padding-bottom:8px}
+.ctitle{font-weight:700;font-size:1.05rem;color:var(--p)}.badge{background:#eff6ff;color:var(--p);padding:4px 10px;border-radius:8px;font-size:.8rem;font-weight:600}
+.cbox{background:#f8fafc;padding:12px;border-radius:12px;margin-top:8px;border-right:4px solid var(--g)}
+.acts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.bsm{padding:7px 11px;border:none;border-radius:8px;font-size:.8rem;font-weight:700;cursor:pointer}
+.bb{background:#dbeafe;color:#1e40af}.bg{background:#dcfce7;color:#166534}.br{background:#fee2e2;color:#991b1b}
+.mod{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(15,23,42,.75);backdrop-filter:blur(4px);z-index:100;align-items:center;justify-content:center;padding:15px}
+.mod.open{display:flex}.mb{background:#fff;width:100%;max-width:420px;border-radius:20px;padding:20px;max-height:90vh;overflow-y:auto}
 .mb h3{margin-bottom:15px;color:var(--p);text-align:center}.fg{margin-bottom:12px}
 .fg label{display:block;margin-bottom:5px;font-size:.85rem;font-weight:700}
-.fg input{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:.95rem}
-.bo{width:100%;padding:12px;background:var(--p);color:#fff;border:none;border-radius:10px;font-weight:700;font-size:1rem;margin-top:5px;cursor:pointer}
-.bc{width:100%;padding:10px;background:#f1f5f9;color:#475569;border:none;border-radius:10px;font-weight:700;margin-top:8px;cursor:pointer}
+.frow{display:flex;gap:6px}.frow input{flex:1;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:.95rem}
+.mic{background:#fef3c7;color:#b45309;border:1px solid #fde68a;border-radius:10px;padding:0 12px;font-size:1.1rem;cursor:pointer}
+.mic.rec{background:#ef4444;color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.bo{width:100%;padding:12px;background:var(--p);color:#fff;border:none;border-radius:12px;font-weight:700;font-size:1rem;margin-top:5px;cursor:pointer}
+.bc{width:100%;padding:10px;background:#f1f5f9;color:#475569;border:none;border-radius:12px;font-weight:700;margin-top:8px;cursor:pointer}
 </style>
 </head>
 <body>
-<header><h1>مكتب الأستاذ مقدم أحمد للمحاماة</h1><p>محام لدى المجلس - تيارت</p></header>
-<div class="c">
-<div class="lk">
-<a href="https://mjustice.dz" target="_blank" class="eb">⚖️ تبادل العرائض</a>
-<a href="https://mjustice.dz" target="_blank" class="eb">🏛️ بوابة وزارة العدل</a>
+<div id="net" class="net on"><span class="dot"></span><span id="net-txt">متصل بالإنترنت</span></div>
+
+<div class="hero">
+  <h1>مكتب الأستاذ مقدم أحمد للمحاماة</h1>
+  <p>محام لدى المجلس - تيارت</p>
 </div>
-<div class="tb">
-<button class="t a" onclick="go('s1',this)">الموكلون</button>
-<button class="t" onclick="go('s2',this)">الجلسات</button>
-<button class="t" onclick="go('s3',this)">المحاسبة</button>
-<button class="t" onclick="go('s4',this)">النسخ الاحتياطي</button>
+
+<div class="sheet">
+  <div class="wrap">
+    <div class="portals">
+      <a href="https://mjustice.dz" target="_blank" class="pbtn">⚖️ أرضية تجريب</a>
+      <a href="https://coursupreme.dz" target="_blank" class="pbtn sc">🏛️ المحكمة العليا</a>
+    </div>
+
+    <div class="tabs">
+      <button class="tab act" onclick="go('s1',this)">الموكلون</button>
+      <button class="tab" onclick="go('s2',this)">الجلسات</button>
+      <button class="tab" onclick="go('s3',this)">المحاسبة</button>
+      <button class="tab" onclick="go('s4',this)">البيانات</button>
+    </div>
+
+    <div class="stats">
+      <div class="scard"><h2 id="n1">0</h2><span>القضايا</span></div>
+      <div class="scard"><h2 id="n2">0</h2><span>الموكلون</span></div>
+    </div>
+
+    <div id="s1" class="sec act">
+      <div class="sbar">
+        <button class="badd" onclick="om('m1')">+ موكل</button>
+        <input type="text" id="q" class="sin" placeholder="بحث بالاسم أو الرقم أو الخصم..." oninput="dr()">
+      </div>
+      <div id="l1"></div>
+    </div>
+
+    <div id="s2" class="sec"><div id="l2"></div></div>
+
+    <div id="s3" class="sec">
+      <div id="lk" class="card" style="text-align:center">
+        <p style="margin-bottom:10px;font-weight:700">قسم المحاسبة محمي برمز سري</p>
+        <input type="password" id="pi" placeholder="أدخل الرمز السري" style="padding:10px;border-radius:10px;border:1px solid #cbd5e1;text-align:center;width:160px;margin-bottom:10px"><br>
+        <button class="badd" style="padding:10px 25px" onclick="ul()">فتح المحاسبة</button>
+      </div>
+      <div id="ab" style="display:none">
+        <div class="card" style="text-align:center;background:#eff6ff">
+          <h3>إجمالي المداخيل: <span id="tp">0</span> دج</h3>
+          <p style="color:#64748b;font-size:.9rem;margin-top:4px">الباقي للتحصيل: <span id="tr">0</span> دج</p>
+        </div>
+        <div id="l3"></div>
+      </div>
+    </div>
+
+    <div id="s4" class="sec">
+      <div class="card">
+        <h3 style="margin-bottom:8px;color:var(--p)">النسخ الاحتياطي والاسترجاع</h3>
+        <p style="font-size:.85rem;color:#64748b;margin-bottom:15px">حمل نسخة كملف على هاتفك أو انسخها، واسترجع ملفاتك السابقة بسهولة.</p>
+        <button class="bo" onclick="dlFile()">📥 تحميل نسخة احتياطية كملف</button>
+        <button class="bo" style="background:#334155;margin-top:8px" onclick="ex()">📋 نسخ البيانات إلى الحافظة</button>
+        <div class="fg" style="margin-top:16px">
+          <label>استرجاع من ملف محفوظ على الهاتف:</label>
+          <input type="file" id="f-in" accept=".json,.txt" onchange="upFile(event)" style="padding:8px;border:1px dashed #94a3b8;border-radius:10px;width:100%">
+        </div>
+        <div class="fg" style="margin-top:12px">
+          <label>أو لصق كود النسخة الاحتياطية:</label>
+          <div class="frow"><input type="text" id="it" placeholder="الصق النص هنا..."></div>
+        </div>
+        <button class="bo" style="background:#166534" onclick="im()">🔄 استرجاع البيانات الآن</button>
+      </div>
+    </div>
+  </div>
 </div>
-<div class="st">
-<div class="sc"><h2 id="n1">0</h2><span>القضايا</span></div>
-<div class="sc"><h2 id="n2">0</h2><span>الموكلون</span></div>
+
+<div id="m1" class="mod"><div class="mb">
+  <h3>إضافة موكل جديد</h3>
+  <div class="fg"><label>الاسم واللقب</label><div class="frow"><input type="text" id="cn"><button type="button" class="mic" onclick="vc('cn',this)">🎙️</button></div></div>
+  <div class="fg"><label>رقم الهاتف</label><div class="frow"><input type="tel" id="cp"></div></div>
+  <button class="bo" onclick="ac()">حفظ الموكل</button><button class="bc" onclick="cm('m1')">إلغاء</button>
+</div></div>
+
+<div id="m2" class="mod"><div class="mb">
+  <h3>إضافة قضية جديدة</h3><input type="hidden" id="cc">
+  <div class="fg"><label>الجهة القضائية</label><div class="frow"><input type="text" id="co" placeholder="مثال: مجلس قضاء الجزائر / محكمة تيارت"><button type="button" class="mic" onclick="vc('co',this)">🎙️</button></div></div>
+  <div class="fg"><label>الخصم</label><div class="frow"><input type="text" id="cp2"><button type="button" class="mic" onclick="vc('cp2',this)">🎙️</button></div></div>
+  <div class="fg"><label>الموضوع</label><div class="frow"><input type="text" id="cs"><button type="button" class="mic" onclick="vc('cs',this)">🎙️</button></div></div>
+  <div class="fg"><label>الأتعاب (دج)</label><div class="frow"><input type="number" id="cf" value="0"></div></div>
+  <button class="bo" onclick="as()">حفظ القضية</button><button class="bc" onclick="cm('m2')">إلغاء</button>
+</div></div>
+
+<div id="m3" class="mod"><div class="mb">
+  <h3>جلسة جديدة</h3><input type="hidden" id="sc2">
+  <div class="fg"><label>التاريخ</label><div class="frow"><input type="date" id="sd"></div></div>
+  <div class="fg"><label>السبب / الإجراء</label><div class="frow"><input type="text" id="sr" placeholder="مثال: لتقديم المذكرات"><button type="button" class="mic" onclick="vc('sr',this)">🎙️</button></div></div>
+  <button class="bo" onclick="ae()">حفظ الجلسة</button><button class="bc" onclick="cm('m3')">إلغاء</button>
+</div></div>
+
+<div id="m4" class="mod"><div class="mb">
+  <h3>تسجيل دفعة مالية</h3><input type="hidden" id="pc">
+  <div class="fg"><label>المبلغ (دج)</label><div class="frow"><input type="number" id="pa"></div></div>
+  <div class="fg"><label>التاريخ</label><div class="frow"><input type="date" id="pd"></div></div>
+  <div class="fg"><label>ملاحظة</label><div class="frow"><input type="text" id="pn"><button type="button" class="mic" onclick="vc('pn',this)">🎙️</button></div></div>
+  <button class="bo" onclick="ap()">حفظ الدفعة</button><button class="bc" onclick="cm('m4')">إلغاء</button>
+</div></div>
+<!-- لوحة الروابط الرسمية والخدمات السريعة -->
+<div class="cbox" style="margin:15px 10px;border-right:4px solid #1e40af">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+    <strong style="color:#1e3a8a;font-size:15px">البوابات القضائية الرقمية</strong>
+    <span id="netStatus" style="font-size:12px;padding:3px 8px;border-radius:12px;font-weight:bold"></span>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    <a href="https://mjustice.dz" target="_blank" style="background:#1e40af;color:#fff;text-align:center;padding:10px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:bold">أرضية تبادل العرائض</a>
+    <a href="https://mjustice.dz" target="_blank" style="background:#0f766e;color:#fff;text-align:center;padding:10px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:bold">موقع وزارة العدل</a>
+    <a href="https://coursupreme.dz" target="_blank" style="background:#334155;color:#fff;text-align:center;padding:10px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:bold;grid-column:span 2">بوابة المحكمة العليا</a>
+  </div>
 </div>
-<div id="s1" class="s a">
-<div class="sb"><button class="ba" onclick="om('m1')">+ موكل</button><input type="text" id="q" class="si" placeholder="بحث بالاسم أو الرقم أو الخصم..." oninput="dr()"></div>
-<div id="l1"></div>
+
+<!-- شريط الإملاء الصوتي السريع -->
+<div class="cbox" style="margin:10px;background:#fffbeb;border:1px solid #fde68a">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+    <span style="font-weight:bold;color:#92400e;font-size:13px">الإملاء الصوتي السريع (الجزائرية)</span>
+    <button type="button" id="vBtn" class="bsm mic" onclick="toggleVoice()">بدء التسجيل</button>
+  </div>
+  <textarea id="vBox" rows="2" placeholder="اضغط على بدء التسجيل وتحدث لكتابة الملاحظات أو العرائض..." style="width:100%;padding:8px;border:1px solid #fcd34d;border-radius:6px;font-family:inherit"></textarea>
 </div>
-<div id="s2" class="s"><div id="l2"></div></div>
-<div id="s3" class="s">
-<div id="lk" class="cd" style="text-align:center">
-<p style="margin-bottom:10px;font-weight:700">قسم محمي برمز سري</p>
-<input type="password" id="pi" placeholder="أدخل الرمز السري" style="padding:10px;border-radius:8px;border:1px solid #ccc;text-align:center;width:150px;margin-bottom:10px"><br>
-<button class="ba" style="padding:10px 25px" onclick="ul()">فتح المحاسبة</button>
-</div>
-<div id="ab" style="display:none">
-<div class="cd" style="text-align:center;background:#eff6ff"><h3>إجمالي المداخيل: <span id="tp">0</span> دج</h3><p style="color:#64748b;font-size:.9rem">الباقي للتحصيل: <span id="tr">0</span> دج</p></div>
-<div id="l3"></div>
-</div>
-</div>
-<div id="s4" class="s">
-<div class="cd">
-<h3 style="margin-bottom:10px;color:var(--p)">حفظ واسترجاع البيانات</h3>
-<p style="font-size:.85rem;color:#64748b;margin-bottom:15px">احفظ نسخة من بياناتك دورياً أو الصق نص النسخة السابقة لاسترجاع ملفاتك.</p>
-<button class="bo" onclick="ex()">نسخ البيانات إلى الحافظة</button>
-<div class="fg" style="margin-top:15px"><label>لصق كود النسخة الاحتياطية للاسترجاع:</label><input type="text" id="it" placeholder="الصق النص هنا..."></div>
-<button class="bo" style="background:#166534" onclick="im()">استرجاع البيانات الآن</button>
-</div>
-</div>
-</div>
-<div id="m1" class="m"><div class="mb"><h3>إضافة موكل جديد</h3><div class="fg"><label>الاسم واللقب</label><input type="text" id="cn"></div><div class="fg"><label>رقم الهاتف</label><input type="tel" id="cp"></div><button class="bo" onclick="ac()">حفظ الموكل</button><button class="bc" onclick="cm('m1')">إلغاء</button></div></div>
-<div id="m2" class="m"><div class="mb"><h3>إضافة قضية جديدة</h3><input type="hidden" id="cc"><div class="fg"><label>الجهة القضائية</label><input type="text" id="co" placeholder="مثال: محكمة تيارت - القسم المدني"></div><div class="fg"><label>الخصم</label><input type="text" id="cp2"></div><div class="fg"><label>الموضوع</label><input type="text" id="cs"></div><div class="fg"><label>الأتعاب (دج)</label><input type="number" id="cf" value="0"></div><button class="bo" onclick="as()">حفظ القضية</button><button class="bc" onclick="cm('m2')">إلغاء</button></div></div>
-<div id="m3" class="m"><div class="mb"><h3>جلسة جديدة</h3><input type="hidden" id="sc2"><div class="fg"><label>التاريخ</label><input type="date" id="sd"></div><div class="fg"><label>السبب / الإجراء</label><input type="text" id="sr" placeholder="مثال: لتقديم المذكرات"></div><button class="bo" onclick="ae()">حفظ الجلسة</button><button class="bc" onclick="cm('m3')">إلغاء</button></div></div>
-<div id="m4" class="m"><div class="mb"><h3>تسجيل دفعة مالية</h3><input type="hidden" id="pc"><div class="fg"><label>المبلغ (دج)</label><input type="number" id="pa"></div><div class="fg"><label>التاريخ</label><input type="date" id="pd"></div><div class="fg"><label>ملاحظة</label><input type="text" id="pn"></div><button class="bo" onclick="ap()">حفظ الدفعة</button><button class="bc" onclick="cm('m4')">إلغاء</button></div></div>
+
 <script>
-var K="mokaddem_v4",db=JSON.parse(localStorage.getItem(K))||{pin:"1695",clients:[]};
-function sv(){localStorage.setItem(K,JSON.stringify(db));dr()}
-function go(i,b){document.querySelectorAll(".s").forEach(function(x){x.classList.remove("a")});document.querySelectorAll(".t").forEach(function(x){x.classList.remove("a")});document.getElementById(i).classList.add("a");b.classList.add("a")}
-function om(i){document.getElementById(i).classList.add("o")}
-function cm(i){document.getElementById(i).classList.remove("o")}
-function ul(){if(document.getElementById("pi").value===db.pin){document.getElementById("lk").style.display="none";document.getElementById("ab").style.display="block";dr()}else alert("الرمز السري غير صحيح")}
-function ac(){var n=document.getElementById("cn").value.trim(),p=document.getElementById("cp").value.trim();if(!n)return alert("يرجى إدخال اسم الموكل");db.clients.push({id:Date.now(),name:n,phone:p,cases:[]});document.getElementById("cn").value="";document.getElementById("cp").value="";cm("m1");sv()}
-function dc(i){if(confirm("حذف الموكل وجميع قضاياه؟")){db.clients=db.clients.filter(function(c){return c.id!==i});sv()}}
-function oc(i){document.getElementById("cc").value=i;om("m2")}
-function as(){var i=Number(document.getElementById("cc").value),c=document.getElementById("co").value.trim(),o=document.getElementById("cp2").value.trim(),s=document.getElementById("cs").value.trim(),f=Number(document.getElementById("cf").value)||0;if(!c)return alert("يرجى إدخال الجهة القضائية");db.clients.forEach(function(x){if(x.id===i)x.cases.push({id:Date.now(),court:c,opp:o,sub:s,fee:f,sessions:[],pays:[]})});document.getElementById("co").value="";document.getElementById("cp2").value="";document.getElementById("cs").value="";document.getElementById("cf").value="0";cm("m2");sv()}
-function os(i){document.getElementById("sc2").value=i;om("m3")}
-function ae(){var i=Number(document.getElementById("sc2").value),d=document.getElementById("sd").value,r=document.getElementById("sr").value.trim();if(!d)return alert("يرجى تحديد التاريخ");db.clients.forEach(function(x){x.cases.forEach(function(z){if(z.id===i)z.sessions.push({date:d,reason:r})})});document.getElementById("sd").value="";document.getElementById("sr").value="";cm("m3");sv()}
-function op(i){document.getElementById("pc").value=i;om("m4")}
-function ap(){var i=Number(document.getElementById("pc").value),a=Number(document.getElementById("pa").value)||0,d=document.getElementById("pd").value,n=document.getElementById("pn").value.trim();if(!a)return alert("يرجى إدخال المبلغ");db.clients.forEach(function(x){x.cases.forEach(function(z){if(z.id===i)z.pays.push({amount:a,date:d,note:n})})});document.getElementById("pa").value="";document.getElementById("pd").value="";document.getElementById("pn").value="";cm("m4");sv()}
-function ex(){navigator.clipboard.writeText(JSON.stringify(db)).then(function(){alert("تم نسخ بياناتك بنجاح!")})}
-function im(){try{var p=JSON.parse(document.getElementById("it").value.trim());if(p&&Array.isArray(p.clients)){db=p;sv();alert("تم استرجاع البيانات بنجاح!")}else alert("صيغة غير صحيحة")}catch(e){alert("تأكد من نسخ النص بالكامل")}}
-function dr(){var q=document.getElementById("q").value.toLowerCase(),l1=document.getElementById("l1"),l2=document.getElementById("l2"),l3=document.getElementById("l3"),tc=0,tp=0,tf=0;l1.innerHTML="";l2.innerHTML="";l3.innerHTML="";db.clients.forEach(function(cl){tc+=cl.cases.length;if(cl.name.toLowerCase().indexOf(q)!==-1||cl.phone.indexOf(q)!==-1){var ch="";cl.cases.forEach(function(cs){var pd=0;cs.pays.forEach(function(p){pd+=p.amount});ch+='<div class="bx"><div style="font-weight:700;font-size:.9rem">'+cs.court+'</div><div style="font-size:.85rem;color:#475569">الخصم: '+(cs.opp||"-")+' | الموضوع: '+(cs.sub||"-")+'</div><div style="font-size:.8rem;color:#166534;margin-top:4px">الأتعاب: '+cs.fee+' دج (المدفوع: '+pd+' دج)</div><div class="ac"><button class="bs bb" onclick="os('+cs.id+')">+ جلسة</button><button class="bs bgr" onclick="op('+cs.id+')">+ دفعة</button></div></div>'});l1.innerHTML+='<div class="cd"><div class="ch"><span class="ct">'+cl.name+'</span><span class="bg">'+(cl.phone||"بدون رقم")+'</span></div>'+ch+'<div class="ac"><button class="bs bb" onclick="oc('+cl.id+')">+ قضية</button><button class="bs br" onclick="dc('+cl.id+')">حذف</button></div></div>'}cl.cases.forEach(function(cs){var pd=0;cs.pays.forEach(function(p){pd+=p.amount});tf+=cs.fee;tp+=pd;l3.innerHTML+='<div class="cd"><div class="ch"><span class="ct">'+cl.name+'</span><span class="bg">الباقي: '+(cs.fee-pd)+' دج</span></div><div style="font-size:.85rem">القضية: '+cs.court+' (ضد '+(cs.opp||"-")+')</div><div style="font-size:.85rem;color:#166534;margin-top:4px">المتفق عليه: '+cs.fee+' دج | المدفوع: '+pd+' دج</div></div>';cs.sessions.forEach(function(se){l2.innerHTML+='<div class="cd"><div class="ch"><span class="ct">📅 '+se.date+'</span><span class="bg">'+cl.name+'</span></div><div style="font-size:.9rem;font-weight:700">'+cs.court+'</div><div style="font-size:.85rem;color:#475569;margin-top:4px">السبب: '+(se.reason||"جلسة عادية")+'</div></div>'})})});document.getElementById("n2").innerText=db.clients.length;document.getElementById("n1").innerText=tc;document.getElementById("tp").innerText=tp;document.getElementById("tr").innerText=tf-tp}
-dr();</script></body></html>
+const DB_KEY = 'mokaddem_v4';
+let db = JSON.parse(localStorage.getItem(DB_KEY)) || { pin: "1695", clients: [], sessions: [], payments: [] };
+
+function saveDB() {
+  localStorage.setItem(DB_KEY, JSON.stringify(db));
+}
+
+function updateNet() {
+  const el = document.getElementById('netStatus');
+  if (!el) return;
+  if (navigator.onLine) {
+    el.textContent = 'متصل بالإنترنت';
+    el.style.background = '#dcfce7';
+    el.style.color = '#166534';
+  } else {
+    el.textContent = 'غير متصل';
+    el.style.background = '#fee2e2';
+    el.style.color = '#991b1b';
+  }
+}
+window.addEventListener('online', updateNet);
+window.addEventListener('offline', updateNet);
+updateNet();
+
+function ae() {
+  const m = document.getElementById('m3');
+  if (!m) return;
+  const inputs = m.querySelectorAll('input, textarea, select');
+  const data = { id: Date.now() };
+  inputs.forEach((inp, i) => { data['f' + i] = inp.value; inp.value = ''; });
+  db.sessions.push(data);
+  saveDB();
+  m.classList.remove('open');
+  alert('تم حفظ الجلسة بنجاح');
+}
+
+function ap() {
+  const m = document.getElementById('m4');
+  if (!m) return;
+  const inputs = m.querySelectorAll('input, textarea, select');
+  const data = { id: Date.now() };
+  inputs.forEach((inp, i) => { data['f' + i] = inp.value; inp.value = ''; });
+  db.payments.push(data);
+  saveDB();
+  m.classList.remove('open');
+  alert('تم تسجيل الدفعة المالية بنجاح');
+}
+
+let rec, isRec = false;
+function toggleVoice() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { alert('المتصفح لا يدعم الإملاء الصوتي'); return; }
+  const btn = document.getElementById('vBtn');
+  const box = document.getElementById('vBox');
+  if (!isRec) {
+    rec = new SR();
+    rec.lang = 'ar-DZ';
+    rec.continuous = true;
+    rec.onresult = (e) => {
+      let txt = '';
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        txt += e.results[i][0].transcript + ' ';
+      }
+      box.value += txt;
+    };
+    rec.onend = () => { isRec = false; btn.textContent = 'بدء التسجيل'; btn.classList.remove('rec'); };
+    rec.start();
+    isRec = true;
+    btn.textContent = 'إيقاف التسجيل';
+    btn.classList.add('rec');
+  } else {
+    rec.stop();
+  }
+}
+</script>
+</body>
+</html>
