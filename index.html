@@ -387,15 +387,6 @@ function exportDOC() {
   a.click();
 }
 
-  scannedPages.forEach((dataUrl, i) => {
-    const a = document.createElement('a');
-    a.href = dataUrl;
-    a.download = `عريضة_ممسوحة_${i + 1}.jpg`;
-    a.click();
-  });
-  alert('تم حفظ الصفحات الممسوحة في جهازك');
-}
-
 function renderAll() {
   const q = (document.getElementById('qSearch')?.value || '').toLowerCase();
   const filtered = db.clients.filter(c => `${c.name||''} ${c.phone||''} ${c.address||c.addr||''} ${c.caseNum||c.caseInfo||''} ${c.caseType||c.type||''} ${c.opp||''}`.toLowerCase().includes(q));
