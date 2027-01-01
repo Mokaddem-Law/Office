@@ -1,8 +1,0 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "io.github.mokaddem_law.twa",
-        "sha256_cert_fingerprints": ["4B:8E:08:14:93:AF:80:54:DE:91:21:FF:32:B6:1C:3A:CB:11:F0:AB:44:3B:61:CA:81:9A:76:43:81:E5:FA:C0"]
-      }
-    }]
