@@ -1019,16 +1019,15 @@
             a.href = url;
             a.download = 'Maitre_Mokaddem_Backup_' + new Date().toISOString().slice(0,10) + '.json';
             a.click();
-            URL.revokeObjectURL(url);
-        }
-<!-- مكتبات توليد ملفات بي دي إف وملفات وورد -->
+                    URL.revokeObjectURL(url);
+    }
+</script>
 <script src="https://cloudflare.com"></script>
 
 <script>
-// دالة فتح وإضافة قسم الماسح الضوئي والمنصات القضائية تلقائياً
 document.addEventListener('DOMContentLoaded', function() {
     const container = document.querySelector('.container') || document.body;
-    
+
     // إنشاء قسم الأدوات الأساسية والمنصات القضائية بالتصميم الزجاجي
     const essentialSection = document.createElement('div');
     essentialSection.style.cssText = 'margin: 20px auto; padding: 20px; border-radius: 16px; background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(12px); border: 1px solid rgba(212, 175, 55, 0.4); direction: rtl; text-align: right; max-width: 900px;';
