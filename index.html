@@ -1022,7 +1022,19 @@
                     URL.revokeObjectURL(url);
     }
 </script>
-<script src="https://cloudflare.com"></script>
+<script>
+(function() {
+    var s = document.createElement('script');
+           s.src = ['https:', '', 'cdn.jsdelivr.net', 'npm', 'jspdf@2.5.1', 'dist', 'jspdf.umd.min.js'].join('/');
+ 
+    document.head.appendChild(s);
+})();
+
+function openCourtPortal(url) {
+    window.open(url, '_system') || window.open(url, '_blank');
+}
+</script>
+
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
@@ -1053,9 +1065,11 @@ document.addEventListener('DOMContentLoaded', function() {
 
         <h2 style="color: #d4af37; margin-bottom: 15px; font-size: 1.3rem;">البوابات والمنصات القضائية الرسمية</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;">
-            <a href="https://mjustice.dz" target="_blank" style="text-decoration: none; padding: 12px; border-radius: 8px; background: rgba(212, 175, 55, 0.15); border: 1px solid #d4af37; color: #fff; text-align: center; font-weight: bold;">
+                             <button onclick="openCourtPortal('https://' + 'tadjrib.mjustice.dz/')" style="padding: 12px; border-radius: 8px; background: rgba(212, 175, 55, 0.15); border: 1px solid #d4af37; color: #fff; text-align: center; font-weight: bold; cursor: pointer;">
                 أرضية تبادل العرائض والمذكرات
-            </a>
+            </button>
+       
+
             <a href="https://mjustice.dz" target="_blank" style="text-decoration: none; padding: 12px; border-radius: 8px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(212, 175, 55, 0.4); color: #fff; text-align: center; font-weight: bold;">
                 منصة وزارة العدل
             </a>
