@@ -381,3 +381,650 @@
       #print-area img { max-width: 100%; page-break-after: always; display: block; margin: 0 auto; }
     }
   </style>
+</head>
+<body>
+
+  <div class="cour-banner" role="img" aria-label="مجلس قضاء الجزائر"></div>
+
+  <header>
+    <div class="header-title">
+      <h1>مكتب الأستاذ مقدم أحمد</h1>
+      <p>محام لدى المجلس - تيارت</p>
+    </div>
+    <div id="connStatus" class="status-badge">
+      <span class="dot"></span>
+      <span id="connText">متصل</span>
+    </div>
+  </header>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- الصفحة الرئيسية -->
+  <section id="page-home" class="page active">
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-num" id="stat-cases">0</div>
+        <div class="stat-label">إجمالي القضايا والملفات</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="stat-sessions">0</div>
+        <div class="stat-label">الجلسات والتأجيلات</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">البوابات القضائية والمنصات الرسمية</div>
+      <div class="links-grid">
+        <a href="https://mjustice.dz" target="_blank" rel="noopener" class="ext-link">
+          <span class="icon">⚖️</span>
+          <span>منصة تبادل العرائض</span>
+        </a>
+        <a href="https://coursupreme.dz" target="_blank" rel="noopener" class="ext-link">
+          <span class="icon">🏛️</span>
+          <span>بوابة المحكمة العليا</span>
+        </a>
+        <a href="https://mjustice.dz" target="_blank" rel="noopener" class="ext-link">
+          <span class="icon">🇩🇿</span>
+          <span>وزارة العدل الجزائرية</span>
+        </a>
+        <a href="https://joradp.dz" target="_blank" rel="noopener" class="ext-link">
+          <span class="icon">📜</span>
+          <span>الجريدة الرسمية</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">أقرب الجلسات والتأجيلات المبرمجة</div>
+      <div id="upcoming-list">
+        <p class="item-meta">لا توجد جلسات مسجلة حالياً.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- صفحة القضايا -->
+  <section id="page-cases" class="page">
+    <div class="card">
+      <div class="card-title">تسجيل ملف جديد</div>
+      <div class="form-group">
+        <label>المركز القانوني للموكل</label>
+        <select id="c-role">
+          <option value="مدعي">مدعي</option>
+          <option value="مدعى عليه">مدعى عليه</option>
+          <option value="شاكي">شاكي (في الشكاوى)</option>
+          <option value="مشتكى منه">مشتكى منه</option>
+          <option value="مستأنف">مستأنف</option>
+          <option value="مستأنف ضده">مستأنف ضده</option>
+          <option value="طاعن">طاعن (بالنقض)</option>
+          <option value="مطعون ضده">مطعون ضده</option>
+          <option value="مرجع">مرجع</option>
+          <option value="مرجع ضده">مرجع ضده</option>
+          <option value="ملتمس">ملتمس (التماس إعادة النظر)</option>
+          <option value="ملتمس ضده">ملتمس ضده</option>
+          <option value="معترض">معترض</option>
+          <option value="معترض ضده">معترض ضده</option>
+          <option value="ضحية / طرف مدني">ضحية / طرف مدني</option>
+          <option value="متهم">متهم</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>اسم الموكل (أو اضغط الميكروفون للإملاء الصوتي)</label>
+        <div class="input-row">
+          <input type="text" id="c-client" placeholder="الاسم واللقب..." />
+          <button type="button" class="mic-btn" onclick="startDictation('c-client', this)">🎤</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>الخصم في القضية (اختياري)</label>
+        <div class="input-row">
+          <input type="text" id="c-opponent" placeholder="اسم الخصم..." />
+          <button type="button" class="mic-btn" onclick="startDictation('c-opponent', this)">🎤</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>الجهة القضائية / المجلس / المحكمة</label>
+        <div class="input-row">
+          <input type="text" id="c-court" placeholder="مثال: مجلس قضاء تيارت - الغرفة المدنية" />
+          <button type="button" class="mic-btn" onclick="startDictation('c-court', this)">🎤</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>رقم القضية وتاريخ أول جلسة</label>
+        <div class="input-row">
+          <input type="text" id="c-num" placeholder="رقم القضية / الفهرس..." />
+          <input type="date" id="c-date" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>موضوع الدعوى والملاحظات</label>
+        <div class="input-row">
+          <textarea id="c-notes" placeholder="اكتب أو أملِ وقائع القضية..."></textarea>
+          <button type="button" class="mic-btn" onclick="startDictation('c-notes', this)">🎤</button>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary" onclick="addCase()">حفظ الملف في السجل</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">سجل القضايا والتأجيلات</div>
+      <div class="form-group">
+        <input type="text" id="search-cases" placeholder="بحث باسم الموكل، الخصم، المركز القانوني، أو رقم القضية..." oninput="renderCases()" />
+      </div>
+      <div id="cases-list"></div>
+    </div>
+  </section>
+  <!-- صفحة الماسح الضوئي -->
+  <section id="page-scanner" class="page">
+    <div class="card">
+      <div class="card-title">الماسح الضوئي للوثائق والعرائض</div>
+      <p class="item-meta" style="margin-bottom: 12px;">التقط صوراً للوثائق بكاميرا الهاتف أو اخترها من المعرض، ثم صدّرها مباشرة إلى ملف قابل للطباعة أو مستند وورد.</p>
+      <div class="form-group">
+        <label>عنوان الوثيقة أو اسم الملف الممسوح</label>
+        <div class="input-row">
+          <input type="text" id="scan-doc-title" placeholder="مثال: عريضة افتتاح دعوى - ملف رقم 1453" />
+          <button type="button" class="mic-btn" onclick="startDictation('scan-doc-title', this)">🎤</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>إضافة صفحات ممسوحة (كاميرا أو معرض الصور)</label>
+        <input type="file" id="scan-input" accept="image/*" capture="environment" multiple onchange="handleScanFiles(event)" />
+      </div>
+      <div id="scan-list" class="scan-preview-grid"></div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px;">
+        <button type="button" class="btn btn-danger" style="width:100%;" onclick="exportScannedPDF()">حفظ بصيغة PDF</button>
+        <button type="button" class="btn btn-primary" onclick="exportScannedDOC()">حفظ بصيغة DOC</button>
+      </div>
+      <button type="button" class="btn btn-sm btn-danger" style="margin-top: 10px; width: 100%;" onclick="clearScans()">مسح جميع الصفحات الملتقطة</button>
+    </div>
+  </section>
+
+  <!-- صفحة المحاسبة -->
+  <section id="page-finance" class="page">
+    <div id="pin-lock" class="card">
+      <div class="card-title">قسم المحاسبة والأتعاب (محمي برمز سري)</div>
+      <p class="item-meta" style="margin-bottom: 12px;">يرجى إدخال الرمز السري للوصول إلى سجل الأتعاب والمصاريف.</p>
+      <div class="form-group">
+        <input type="password" id="pin-input" inputmode="numeric" placeholder="أدخل الرمز السري..." />
+      </div>
+      <button type="button" class="btn btn-primary" onclick="unlockFinance()">فتح القسم</button>
+    </div>
+
+    <div id="finance-content" class="hidden">
+      <div class="stats-grid-3">
+        <div class="stat-box">
+          <div class="stat-num" id="stat-agreed" style="color:#60a5fa;">0 دج</div>
+          <div class="stat-label">المتفق عليه</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="stat-paid" style="color:#34d399;">0 دج</div>
+          <div class="stat-label">المدفوع</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="stat-due" style="color:#fbbf24;">0 دج</div>
+          <div class="stat-label">المتبقي</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">تسجيل أتعاب أو دفعة مالية</div>
+        <div class="form-group">
+          <label>اسم الموكل</label>
+          <div class="input-row">
+            <input type="text" id="f-client" placeholder="اسم الموكل..." />
+            <button type="button" class="mic-btn" onclick="startDictation('f-client', this)">🎤</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>المبلغ الإجمالي المتفق عليه (دج)</label>
+          <input type="text" inputmode="decimal" id="f-total" placeholder="مثال: 50000" />
+        </div>
+        <div class="form-group">
+          <label>المبلغ المدفوع حالياً (دج)</label>
+          <input type="text" inputmode="decimal" id="f-paid" placeholder="مثال: 20000" />
+        </div>
+        <button type="button" class="btn btn-success" onclick="addFee()">حفظ العملية المالية</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>سجل الأتعاب</span>
+          <button type="button" class="btn btn-sm btn-danger" onclick="lockFinance()">قفل القسم</button>
+        </div>
+        <div id="fees-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- صفحة النسخ الاحتياطي -->
+  <section id="page-backup" class="page">
+    <div class="card">
+      <div class="card-title">النسخ الاحتياطي وحفظ البيانات</div>
+      <p class="item-meta" style="margin-bottom: 12px;">احفظ نسخة احتياطية من جميع قضاياك وتأجيلاتك وبياناتك على هاتفك بشكل دوري لضمان عدم ضياعها.</p>
+      <button type="button" class="btn btn-success" onclick="exportBackup()" style="margin-bottom: 10px;">تحميل نسخة احتياطية إلى الهاتف</button>
+      <button type="button" class="btn btn-warning" onclick="copyBackupText()">نسخ البيانات كنص احتياطي</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">استرجاع البيانات المحفوظة</div>
+      <p class="item-meta" style="margin-bottom: 10px;">اختر ملف النسخة الاحتياطية من هاتفك لاستعادة بياناتك فوراً:</p>
+      <div class="form-group">
+        <input type="file" id="restore-file" accept="*/*" onchange="importBackupFile(event)" />
+      </div>
+      <div class="form-group" style="margin-top: 14px;">
+        <label>أو الصق نص النسخة الاحتياطية هنا مباشرة:</label>
+        <textarea id="restore-text" placeholder="الصق محتوى النسخة الاحتياطية هنا ثم اضغط استرجاع..."></textarea>
+      </div>
+      <button type="button" class="btn btn-primary" onclick="importBackupText()">استرجاع البيانات من النص</button>
+    </div>
+  </section>
+
+  <div id="print-area" class="hidden"></div>
+
+  <nav class="bottom-nav">
+    <button type="button" class="nav-btn active" onclick="switchPage('home', this)">
+      <span class="nav-icon">🏠</span>
+      <span>الرئيسية</span>
+    </button>
+    <button type="button" class="nav-btn" onclick="switchPage('cases', this)">
+      <span class="nav-icon">📁</span>
+      <span>القضايا</span>
+    </button>
+    <button type="button" class="nav-btn" onclick="switchPage('scanner', this)">
+      <span class="nav-icon">📷</span>
+      <span>الماسح</span>
+    </button>
+    <button type="button" class="nav-btn" onclick="switchPage('finance', this)">
+      <span class="nav-icon">💼</span>
+      <span>المحاسبة</span>
+    </button>
+    <button type="button" class="nav-btn" onclick="switchPage('backup', this)">
+      <span class="nav-icon">💾</span>
+      <span>النسخ</span>
+    </button>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = 'mokaddem_v4';
+    const DEFAULT_PIN = '1695';
+
+    let appData = {
+      cases: [],
+      fees: [],
+      pin: DEFAULT_PIN
+    };
+
+    let scannedImages = [];
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function parseCleanNumber(val) {
+      if (typeof val === 'number') return isNaN(val) ? 0 : val;
+      if (!val) return 0;
+      const arabicDigits = '٠١٢٣٤٥٦٧٨٩';
+      const easternDigits = '۰۱۲۳۴۵۶۷۸۹';
+      let str = String(val).trim();
+      str = str.replace(/[٠-٩]/g, d => arabicDigits.indexOf(d));
+      str = str.replace(/[۰-۹]/g, d => easternDigits.indexOf(d));
+      str = str.replace(/[,\s]/g, '');
+      const num = parseFloat(str);
+      return isNaN(num) ? 0 : num;
+    }
+
+    function normalizeFee(f, idx = 0) {
+      const total = parseCleanNumber(f.total ?? f.agreed ?? f.amount ?? f.totalAmount ?? 0);
+      const paid = parseCleanNumber(f.paid ?? f.paidAmount ?? f.received ?? 0);
+      return {
+        id: f.id || (Date.now() + idx),
+        client: f.client || f.name || f.clientName || 'موكل',
+        total: total,
+        paid: paid
+      };
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appData.cases = Array.isArray(parsed.cases) ? parsed.cases.map(c => ({
+            ...c,
+            adjournments: Array.isArray(c.adjournments) ? c.adjournments : []
+          })) : [];
+          appData.fees = Array.isArray(parsed.fees) ? parsed.fees.map((f, i) => normalizeFee(f, i)) : [];
+          appData.pin = parsed.pin || DEFAULT_PIN;
+        }
+      } catch (e) { console.error(e); }
+      refreshUI();
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (e) { showToast('تعذر الحفظ في ذاكرة المتصفح'); }
+      refreshUI();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 2800);
+    }
+
+    function switchPage(pageId, btn) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('page-' + pageId).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    function updateOnlineStatus() {
+      const badge = document.getElementById('connStatus');
+      const text = document.getElementById('connText');
+      if (navigator.onLine) {
+        badge.classList.remove('offline');
+        text.textContent = 'متصل';
+      } else {
+        badge.classList.add('offline');
+        text.textContent = 'دون إنترنت';
+      }
+    }
+    window.addEventListener('online', updateOnlineStatus);
+    window.addEventListener('offline', updateOnlineStatus);
+
+    function startDictation(targetId, btn) {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) { showToast('المتصفح لا يدعم الإملاء الصوتي المباشر'); return; }
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'ar-DZ';
+      btn.classList.add('recording');
+      showToast('تحدث الآن...');
+      recognition.onresult = (e) => {
+        const el = document.getElementById(targetId);
+        el.value = el.value ? el.value + ' ' + e.results[0][0].transcript : e.results[0][0].transcript;
+      };
+      recognition.onerror = () => showToast('لم يتم التقاط الصوت');
+      recognition.onend = () => btn.classList.remove('recording');
+      recognition.start();
+    }
+
+    function addCase() {
+      const client = document.getElementById('c-client').value.trim();
+      if (!client) { showToast('يرجى إدخال اسم الموكل'); return; }
+      appData.cases.unshift({
+        id: Date.now(),
+        role: document.getElementById('c-role').value,
+        client,
+        opponent: document.getElementById('c-opponent').value.trim(),
+        court: document.getElementById('c-court').value.trim(),
+        num: document.getElementById('c-num').value.trim(),
+        date: document.getElementById('c-date').value,
+        notes: document.getElementById('c-notes').value.trim(),
+        adjournments: []
+      });
+      ['c-client','c-opponent','c-court','c-num','c-date','c-notes'].forEach(id => document.getElementById(id).value = '');
+      saveData();
+      showToast('تم حفظ الملف بنجاح');
+    }
+
+    function deleteCase(id) {
+      appData.cases = appData.cases.filter(c => c.id !== id);
+      saveData();
+      showToast('تم حذف الملف');
+    }
+
+    function addAdjournment(caseId) {
+      const adjDate = document.getElementById('adj-date-' + caseId).value;
+      const adjReason = document.getElementById('adj-reason-' + caseId).value.trim();
+      if (!adjDate) { showToast('يرجى تحديد تاريخ التأجيل'); return; }
+      const target = appData.cases.find(c => c.id === caseId);
+      if (target) {
+        if (!Array.isArray(target.adjournments)) target.adjournments = [];
+        target.adjournments.push({ id: Date.now(), date: adjDate, reason: adjReason || 'تأجيل عادي' });
+        target.date = adjDate;
+        saveData();
+        showToast('تمت إضافة التأجيل');
+      }
+    }
+
+    function deleteAdjournment(caseId, adjId) {
+      const target = appData.cases.find(c => c.id === caseId);
+      if (target) {
+        target.adjournments = target.adjournments.filter(a => a.id !== adjId);
+        saveData();
+      }
+    }
+
+    function renderCases() {
+      const q = (document.getElementById('search-cases').value || '').trim().toLowerCase();
+      const list = document.getElementById('cases-list');
+      const filtered = appData.cases.filter(c =>
+        (c.client && c.client.toLowerCase().includes(q)) ||
+        (c.opponent && c.opponent.toLowerCase().includes(q)) ||
+        (c.role && c.role.toLowerCase().includes(q)) ||
+        (c.num && c.num.toLowerCase().includes(q)) ||
+        (c.court && c.court.toLowerCase().includes(q))
+      );
+      if (filtered.length === 0) { list.innerHTML = '<p class="item-meta">لا توجد ملفات مطابقة.</p>'; return; }
+      list.innerHTML = filtered.map(c => {
+        const adjs = Array.isArray(c.adjournments) ? c.adjournments : [];
+        const adjHtml = adjs.length > 0
+          ? adjs.map(a => `<div class="adj-item"><div><strong style="color:#93c5fd;">📅 ${escapeHtml(a.date)}</strong> : <span>${escapeHtml(a.reason)}</span></div><button type="button" class="btn btn-sm btn-danger" style="padding:2px 6px;" onclick="deleteAdjournment(${c.id}, ${a.id})">✕</button></div>`).join('')
+          : '<div style="font-size:0.78rem;color:#94a3b8;">لا توجد تأجيلات مسجلة بعد.</div>';
+        return `<div class="item-card">
+          <div class="item-header">
+            <div><div class="item-title">${escapeHtml(c.client)}</div>${c.role ? '<span class="role-badge">الصفة: ' + escapeHtml(c.role) + '</span>' : ''}</div>
+            <button type="button" class="btn btn-sm btn-danger" onclick="deleteCase(${c.id})">حذف</button>
+          </div>
+          <div class="item-meta">
+            ${c.opponent ? '<div><strong>الخصم:</strong> ' + escapeHtml(c.opponent) + '</div>' : ''}
+            ${c.court ? '<div><strong>الجهة القضائية:</strong> ' + escapeHtml(c.court) + '</div>' : ''}
+            ${c.num ? '<div><strong>رقم القضية:</strong> ' + escapeHtml(c.num) + '</div>' : ''}
+            ${c.date ? '<div><strong>الجلسة القادمة:</strong> <span style="color:#34d399;font-weight:700;">' + escapeHtml(c.date) + '</span></div>' : ''}
+            ${c.notes ? '<div style="margin-top:4px;color:#e2e8f0;">' + escapeHtml(c.notes) + '</div>' : ''}
+          </div>
+          <div class="adjournments-box">
+            <div class="adj-title"><span>🗓️ سجل التأجيلات (${adjs.length})</span></div>
+            ${adjHtml}
+            <div class="adj-form">
+              <input type="date" id="adj-date-${c.id}" />
+              <input type="text" id="adj-reason-${c.id}" placeholder="سبب التأجيل..." />
+              <button type="button" class="btn btn-sm btn-info" onclick="addAdjournment(${c.id})">+ تأجيل</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function handleScanFiles(event) {
+      Array.from(event.target.files || []).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = (e) => { scannedImages.push({ id: Date.now() + Math.random(), src: e.target.result }); renderScans(); };
+        reader.readAsDataURL(file);
+      });
+      event.target.value = '';
+    }
+    function renderScans() {
+      document.getElementById('scan-list').innerHTML = scannedImages.map((img, i) => `
+        <div class="scan-thumb"><img src="${img.src}" /><div class="scan-thumb-bar"><span>صفحة ${i+1}</span><button type="button" class="btn btn-sm btn-danger" style="padding:2px 6px;" onclick="scannedImages.splice(${i},1);renderScans()">حذف</button></div></div>`).join('');
+    }
+    function clearScans() { scannedImages = []; renderScans(); }
+    function exportScannedPDF() {
+      if (!scannedImages.length) { showToast('أضف صفحات أولاً'); return; }
+      const area = document.getElementById('print-area');
+      area.innerHTML = scannedImages.map(i => `<img src="${i.src}" />`).join('');
+      area.classList.remove('hidden');
+      window.print();
+      area.classList.add('hidden');
+    }
+    function exportScannedDOC() {
+      if (!scannedImages.length) { showToast('أضف صفحات أولاً'); return; }
+      const title = document.getElementById('scan-doc-title').value.trim() || 'وثيقة_ممسوحة';
+      const docHeader = '<ht' + 'ml dir="rtl"><bo' + 'dy><h2>' + escapeHtml(title) + '</h2>';
+      const docImages = scannedImages.map(i => '<p><im' + 'g src="' + i.src + '" style="max-width:100%;" /></p>').join('');
+      const docFooter = '</bo' + 'dy></ht' + 'ml>';
+      const blob = new Blob(['\ufeff', docHeader + docImages + docFooter], { type: 'application/msword' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = title + '.doc';
+      a.click();
+    }
+
+    function unlockFinance() {
+      if (document.getElementById('pin-input').value === appData.pin) {
+        document.getElementById('pin-lock').classList.add('hidden');
+        document.getElementById('finance-content').classList.remove('hidden');
+        document.getElementById('pin-input').value = '';
+      } else {
+        showToast('الرمز السري غير صحيح');
+      }
+    }
+
+    function lockFinance() {
+      document.getElementById('finance-content').classList.add('hidden');
+      document.getElementById('pin-lock').classList.remove('hidden');
+    }
+
+    function addFee() {
+      const client = document.getElementById('f-client').value.trim();
+      const total = parseCleanNumber(document.getElementById('f-total').value);
+      const paid = parseCleanNumber(document.getElementById('f-paid').value);
+      if (!client) { showToast('أدخل اسم الموكل'); return; }
+      appData.fees.unshift({ id: Date.now(), client, total, paid });
+      document.getElementById('f-client').value = '';
+      document.getElementById('f-total').value = '';
+      document.getElementById('f-paid').value = '';
+      saveData();
+      showToast('تم حفظ العملية المالية');
+    }
+
+    function deleteFee(id) {
+      appData.fees = appData.fees.filter(f => f.id !== id);
+      saveData();
+    }
+
+    function renderFees() {
+      let agreed = 0;
+      let paid = 0;
+      appData.fees.forEach(f => {
+        agreed += f.total;
+        paid += f.paid;
+      });
+      document.getElementById('stat-agreed').textContent = agreed.toLocaleString() + ' دج';
+      document.getElementById('stat-paid').textContent = paid.toLocaleString() + ' دج';
+      document.getElementById('stat-due').textContent = Math.max(0, agreed - paid).toLocaleString() + ' دج';
+      const list = document.getElementById('fees-list');
+      if (appData.fees.length === 0) {
+        list.innerHTML = '<p class="item-meta">لا توجد عمليات مسجلة.</p>';
+        return;
+      }
+      list.innerHTML = appData.fees.map(f => `
+        <div class="item-card">
+          <div class="item-header">
+            <div class="item-title">${escapeHtml(f.client)}</div>
+            <button type="button" class="btn btn-sm btn-danger" onclick="deleteFee(${f.id})">حذف</button>
+          </div>
+          <div class="item-meta">
+            المتفق عليه: <strong>${f.total.toLocaleString()} دج</strong> |
+            المدفوع: <strong style="color:#34d399;">${f.paid.toLocaleString()} دج</strong> |
+            المتبقي: <strong style="color:#fbbf24;">${Math.max(0, f.total - f.paid).toLocaleString()} دج</strong>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'mokaddem_backup_' + new Date().toISOString().slice(0, 10) + '.json';
+      a.click();
+    }
+
+    function copyBackupText() {
+      navigator.clipboard.writeText(JSON.stringify(appData)).then(() => showToast('تم نسخ النسخة الاحتياطية'));
+    }
+
+    function processRestoredObject(parsed) {
+      if (parsed && Array.isArray(parsed.cases)) {
+        appData.cases = parsed.cases.map(c => ({
+          ...c,
+          adjournments: Array.isArray(c.adjournments) ? c.adjournments : []
+        }));
+        appData.fees = Array.isArray(parsed.fees) ? parsed.fees.map((f, i) => normalizeFee(f, i)) : [];
+        if (parsed.pin) appData.pin = parsed.pin;
+        saveData();
+        showToast('تم استرجاع ' + appData.cases.length + ' قضية بنجاح');
+      } else {
+        showToast('صيغة الملف غير صالحة');
+      }
+    }
+
+    function importBackupFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          processRestoredObject(JSON.parse(e.target.result));
+        } catch (err) {
+          showToast('ملف غير صالح');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function importBackupText() {
+      const raw = document.getElementById('restore-text').value.trim();
+      if (!raw) { showToast('الصق النص أولاً'); return; }
+      try {
+        processRestoredObject(JSON.parse(raw));
+        document.getElementById('restore-text').value = '';
+      } catch (err) {
+        showToast('النص غير صحيح');
+      }
+    }
+
+    function refreshUI() {
+      document.getElementById('stat-cases').textContent = appData.cases.length;
+      const upcoming = appData.cases.filter(c => c.date);
+      document.getElementById('stat-sessions').textContent = upcoming.length;
+      const upList = document.getElementById('upcoming-list');
+      if (upcoming.length === 0) {
+        upList.innerHTML = '<p class="item-meta">لا توجد جلسات مسجلة حالياً.</p>';
+      } else {
+        upList.innerHTML = upcoming.slice(0, 6).map(c => {
+          const lastAdj = (c.adjournments && c.adjournments.length > 0) ? c.adjournments[c.adjournments.length - 1] : null;
+          return `
+            <div class="item-card">
+              <div class="item-header">
+                <div>
+                  <div class="item-title">${escapeHtml(c.client)}</div>
+                  ${c.role ? '<span class="role-badge">' + escapeHtml(c.role) + '</span>' : ''}
+                </div>
+                <span class="role-badge" style="background:rgba(16,185,129,0.2);color:#6ee7b7;border-color:#10b981;">${escapeHtml(c.date)}</span>
+              </div>
+              <div class="item-meta">
+                ${escapeHtml(c.court || '')} ${c.num ? '- قضية رقم: ' + escapeHtml(c.num) : ''}
+                ${lastAdj ? '<div style="color:#fbbf24;margin-top:3px;">سبب التأجيل: ' + escapeHtml(lastAdj.reason) + '</div>' : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+      renderCases();
+      renderFees();
+    }
+
+    updateOnlineStatus();
+    loadData();
+  </script>
+</body>
+</html>
