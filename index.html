@@ -1021,7 +1021,132 @@
             a.click();
             URL.revokeObjectURL(url);
         }
+<!-- مكتبات توليد ملفات بي دي إف وملفات وورد -->
+<script src="https://cloudflare.com"></script>
 
+<script>
+// دالة فتح وإضافة قسم الماسح الضوئي والمنصات القضائية تلقائياً
+document.addEventListener('DOMContentLoaded', function() {
+    const container = document.querySelector('.container') || document.body;
+    
+    // إنشاء قسم الأدوات الأساسية والمنصات القضائية بالتصميم الزجاجي
+    const essentialSection = document.createElement('div');
+    essentialSection.style.cssText = 'margin: 20px auto; padding: 20px; border-radius: 16px; background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(12px); border: 1px solid rgba(212, 175, 55, 0.4); direction: rtl; text-align: right; max-width: 900px;';
+    
+    essentialSection.innerHTML = `
+        <h2 style="color: #d4af37; margin-bottom: 15px; font-size: 1.3rem;">الماسح الضوئي وحفظ الملفات</h2>
+        <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 25px;">
+            <label style="color: #fff; font-size: 0.95rem;">التقاط وثيقة بالكاميرا أو اختيار صور من الهاتف:</label>
+            <input type="file" id="scannerInput" accept="image/*" capture="environment" multiple style="padding: 10px; border-radius: 8px; background: rgba(0,0,0,0.3); color: #fff; border: 1px solid #d4af37;">
+            
+            <input type="text" id="docFileName" placeholder="اكتب اسم الملف أو القضية هنا..." style="padding: 12px; border-radius: 8px; background: rgba(0,0,0,0.3); color: #fff; border: 1px solid rgba(212,175,55,0.5); text-align: right;">
+            
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button onclick="exportScannedPDF()" style="flex: 1; padding: 12px; border-radius: 8px; background: linear-gradient(135deg, #d4af37, #aa8018); color: #000; font-weight: bold; border: none; cursor: pointer;">
+                    حفظ بصيغة بي دي إف
+                </button>
+                <button onclick="exportScannedDOC()" style="flex: 1; padding: 12px; border-radius: 8px; background: rgba(212, 175, 55, 0.2); color: #d4af37; font-weight: bold; border: 1px solid #d4af37; cursor: pointer;">
+                    حفظ بصيغة وورد
+                </button>
+            </div>
+            <div id="scanStatus" style="color: #4ade80; font-size: 0.9rem;"></div>
+        </div>
+
+        <h2 style="color: #d4af37; margin-bottom: 15px; font-size: 1.3rem;">البوابات والمنصات القضائية الرسمية</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;">
+            <a href="https://mjustice.dz" target="_blank" style="text-decoration: none; padding: 12px; border-radius: 8px; background: rgba(212, 175, 55, 0.15); border: 1px solid #d4af37; color: #fff; text-align: center; font-weight: bold;">
+                أرضية تبادل العرائض والمذكرات
+            </a>
+            <a href="https://mjustice.dz" target="_blank" style="text-decoration: none; padding: 12px; border-radius: 8px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(212, 175, 55, 0.4); color: #fff; text-align: center; font-weight: bold;">
+                منصة وزارة العدل
+            </a>
+            <a href="https://coursupreme.dz" target="_blank" style="text-decoration: none; padding: 12px; border-radius: 8px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(212, 175, 55, 0.4); color: #fff; text-align: center; font-weight: bold;">
+                المحكمة العليا
+            </a>
+            <a href="https://conseildetat.dz" target="_blank" style="text-decoration: none; padding: 12px; border-radius: 8px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(212, 175, 55, 0.4); color: #fff; text-align: center; font-weight: bold;">
+                مجلس الدولة
+            </a>
+        </div>
+    `;
+    
+    container.appendChild(essentialSection);
+});
+
+// دالة تحويل الصور الممسوحة ضوئياً إلى ملف بي دي إف
+async function exportScannedPDF() {
+    const input = document.getElementById('scannerInput');
+    const status = document.getElementById('scanStatus');
+    const fileName = document.getElementById('docFileName').value.trim() || 'وثيقة_ممسوحة';
+    
+    if (!input.files || input.files.length === 0) {
+        status.style.color = '#f87171';
+        status.innerText = 'يرجى التقاط صورة أو اختيار وثيقة أولاً.';
+        return;
+    }
+
+    status.style.color = '#d4af37';
+    status.innerText = 'جاري تجهيز ملف بي دي إف...';
+
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF('p', 'mm', 'a4');
+
+    for (let i = 0; i < input.files.length; i++) {
+        const imgData = await readFileAsDataURL(input.files[i]);
+        if (i > 0) pdf.addPage();
+        pdf.addImage(imgData, 'JPEG', 10, 10, 190, 277);
+    }
+
+    pdf.save(fileName + '.pdf');
+    status.style.color = '#4ade80';
+    status.innerText = 'تم حفظ الملف بنجاح على هاتفك.';
+}
+
+// دالة حفظ الوثيقة الممسوحة بصيغة ملف وورد
+async function exportScannedDOC() {
+    const input = document.getElementById('scannerInput');
+    const status = document.getElementById('scanStatus');
+    const fileName = document.getElementById('docFileName').value.trim() || 'وثيقة_ممسوحة';
+
+    if (!input.files || input.files.length === 0) {
+        status.style.color = '#f87171';
+        status.innerText = 'يرجى التقاط صورة أو اختيار وثيقة أولاً.';
+        return;
+    }
+
+    status.style.color = '#d4af37';
+    status.innerText = 'جاري تجهيز ملف وورد...';
+
+    let imagesHtml = '';
+    for (let i = 0; i < input.files.length; i++) {
+        const imgData = await readFileAsDataURL(input.files[i]);
+        imagesHtml += `<div style="page-break-after: always; text-align: center;"><img src="${imgData}" style="width: 100%; max-width: 650px;" /></div>`;
+    }
+
+    const header = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://w3.org'><head><meta charset='utf-8'><title>وثيقة</title></head><body dir='rtl'>";
+    const footer = "</body></html>";
+    const sourceHTML = header + imagesHtml + footer;
+
+    const blob = new Blob(['\ufeff', sourceHTML], { type: 'application/msword' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = fileName + '.doc';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    status.style.color = '#4ade80';
+    status.innerText = 'تم حفظ ملف وورد بنجاح على هاتفك.';
+}
+
+function readFileAsDataURL(file) {
+    return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => resolve(e.target.result);
+        reader.readAsDataURL(file);
+    });
+}
 </script>
 </body>
 </html>
+
