@@ -1,22 +1,24 @@
 {
-  "name": "مكتب الأستاذ مقدم أحمد للمحاماة",
-  "short_name": "مكتب مقدم أحمد",
-  "start_url": "./",
-  "scope": "./",
+  "name": "مكتب مقدم أحمد",
+  "short_name": "مكتب مقدم",
+  "description": "تطبيق إدارة ومتابعة ملفات وقضايا مكتب الأستاذ مقدم أحمد",
+  "start_url": "/Office/",
+  "scope": "/Office/",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#0f2942",
-  "theme_color": "#0f2942",
+  "background_color": "#ffffff",
+  "theme_color": "#1e293b",
   "icons": [
     {
-      "src": "./icon.png",
+      "src": "icon.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
-      "src": "./icon.png",
+      "src": "icon.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
