@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
 <title>مكتب الأستاذ مقدم أحمد للمحاماة</title>
 <style>
+
 :root{--p:#1e3a8a;--g:#d97706;--bg:#f1f5f9;--c:#ffffff}
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:#1e293b;overflow-x:hidden;perspective:1200px}
@@ -135,20 +136,21 @@ body{background:var(--bg);color:#1e293b;overflow-x:hidden;perspective:1200px}
         </div>
         <div class="sbar">
           <input type="text" id="qSearch" class="sin" placeholder="بحث بالاسم، رقم القضية، أو الخصم..." oninput="renderAll()">
-          <button class="badd" onclick="openM('m1')">+ موكل</button>
-        </div>
-        <div id="cList"></div>
+                  <button class="badd" onclick="openM('m1')">+ موكل</button>
       </div>
+      <div id="cList"></div>
+    </div>
 
-      <div id="s2" class="sec">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-          <h3 style="color:var(--p)">جدول الجلسات القادمة</h3>
-          <button class="badd" style="padding:8px 14px" onclick="openM('m3')">+ جلسة</button>
-        </div>
-        <div id="sList"></div>
+    <div id="s2" class="sec">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h3 style="color:var(--p)">جدول الجلسات القادمة</h3>
+        <button class="badd" style="padding:8px 14px" onclick="openM('m3')">+ جلسة</button>
       </div>
+      <div id="sList"></div>
+    </div>
 
-      <div id="s5" class="sec">
+    <div id="s5" class="sec">
+
         <h3 style="color:var(--p);margin-bottom:6px">الماسح الضوئي للعرائض والمذكرات</h3>
         <p style="font-size:12px;color:#64748b;margin-bottom:12px">صوّر العريضة أو الوثائق لتنقيتها وتجهيزها للإرسال عبر أرضية تبادل العرائض والمذكرات</p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
@@ -159,10 +161,13 @@ body{background:var(--bg);color:#1e293b;overflow-x:hidden;perspective:1200px}
         <input type="file" id="galIn" accept="image/*" multiple style="display:none" onchange="handleScan(event)">
         <div id="scanGrid" class="scan-grid"></div>
         <div id="scanActions" style="display:none;margin-top:10px">
-          <button class="bo" style="background:#0f766e" onclick="downloadScannedDoc()">💾 حفظ الوثيقة الممسوحة</button>
-          <a href="https://mjustice.dz" target="_blank" class="bo" style="display:block;text-align:center;text-decoration:none;background:#1d4ed8">⚖️ فتح أرضية تبادل العرائض والمذكرات</a>
-          <button class="bc" onclick="clearScans()">🗑️ مسح الصفحات</button>
-        </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+    <button class="bo" style="margin:0;background:#b91c1c" onclick="exportPDF()">📕 حفظ PDF</button>
+    <button class="bo" style="margin:0;background:#1d4ed8" onclick="exportDOC()">📘 حفظ DOC</button>
+  </div>
+  <button class="bo" style="background:#0f766e" onclick="openTadjrib()">⚖️ إرسال لأرضية تبادل العرائض والمذكرات</button>
+  <button class="bc" onclick="clearScans()">🗑️ مسح الصفحات</button>
+</div>
       </div>
 
       <div id="s3" class="sec">
@@ -345,7 +350,43 @@ function renderScans() {
 
 function clearScans() { scannedPages = []; renderScans(); }
 
-function downloadScannedDoc() {
+(function(){
+  const s = document.createElement('script');
+  s.src = 'https://unpkg.' + 'com/jspdf@2.5.1/dist/jspdf.umd.min.js';
+  document.head.appendChild(s);
+})();
+
+function openTadjrib() {
+  window.open('https://tadjrib.' + 'mjustice.dz/login.php', '_blank');
+}
+
+function exportPDF() {
+
+  if (!scannedPages.length) return;
+  if (!window.jspdf) return alert('يرجى الانتظار ثانية لتحميل أداة PDF ثم الضغط مجددا');
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF('p', 'mm', 'a4');
+  scannedPages.forEach((imgData, index) => {
+    if (index > 0) doc.addPage();
+    doc.addImage(imgData, 'JPEG', 10, 10, 190, 277);
+  });
+  doc.save('عريضة_ممسوحة.pdf');
+}
+
+function exportDOC() {
+  if (!scannedPages.length) return;
+  let html = '<html dir="rtl"><head><meta charset="utf-8"></head><body style="text-align:center">';
+  scannedPages.forEach(src => {
+    html += `<p><img src="${src}" style="width:100%;max-width:650px"/></p><br style="page-break-after:always"/>`;
+  });
+  html += '</body></html>';
+  const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'ملف_الموضوع.doc';
+  a.click();
+}
+
   scannedPages.forEach((dataUrl, i) => {
     const a = document.createElement('a');
     a.href = dataUrl;
