@@ -18,9 +18,7 @@
             --text-muted: #cbd5e1;
             --danger: #ef4444;
             --success: #10b981;
-            --info: #3b82f6;
         }
-
         * {
             box-sizing: border-box;
             margin: 0;
@@ -28,79 +26,13 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
-
         body {
             background: radial-gradient(circle at top right, #162447, #070d1f 75%);
             color: var(--text-main);
             min-height: 100vh;
-            padding-bottom: 85px;
+            padding-bottom: 90px;
             overflow-x: hidden;
         }
-
-        /* الهيدر العلوي */
-        header {
-            background: rgba(11, 19, 43, 0.88);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--gold-border);
-            padding: 14px 16px;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .header-title h1 {
-            font-size: 1.1rem;
-            color: var(--gold);
-            font-weight: 700;
-        }
-
-        .header-title p {
-            font-size: 0.78rem;
-            color: var(--text-muted);
-            margin-top: 2px;
-        }
-
-        .status-badge {
-            font-size: 0.72rem;
-            padding: 4px 10px;
-            border-radius: 20px;
-            background: rgba(16, 185, 129, 0.15);
-            color: #34d399;
-            border: 1px solid rgba(16, 185, 129, 0.4);
-        }
-
-        .status-badge.offline {
-            background: rgba(239, 68, 68, 0.15);
-            color: #f87171;
-            border-color: rgba(239, 68, 68, 0.4);
-        }
-
-        /* الحاوية الرئيسية */
-        .container {
-            padding: 16px;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .tab-section {
-            display: none;
-            animation: fadeIn 0.25s ease-in-out;
-        }
-
-        .tab-section.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* البطاقات الزجاجية */
         .glass-card {
             background: var(--bg-card);
             backdrop-filter: blur(12px);
@@ -108,188 +40,33 @@
             border: 1px solid var(--gold-border);
             border-radius: 16px;
             padding: 16px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
         }
-
-        .section-heading {
-            font-size: 1rem;
-            color: var(--gold);
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
-            padding-bottom: 8px;
-        }
-
-        /* الإحصائيات */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            margin-bottom: 16px;
-        }
-
         .stat-box {
-            background: rgba(255, 255, 255, 0.04);
+            background: rgba(255, 255, 255, 0.05);
             border: 1px solid var(--gold-border);
             border-radius: 14px;
-            padding: 14px;
+            padding: 12px 8px;
             text-align: center;
         }
-
         .stat-num {
-            font-size: 1.6rem;
+            font-size: 1.4rem;
             font-weight: bold;
             color: var(--gold-light);
         }
-
         .stat-label {
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             color: var(--text-muted);
             margin-top: 4px;
         }
-
-        /* الروابط السريعة */
-        .links-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-        }
-
-        .quick-link {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            background: rgba(212, 175, 55, 0.08);
-            border: 1px solid var(--gold-border);
-            border-radius: 12px;
-            padding: 12px 8px;
-            color: var(--text-main);
-            text-decoration: none;
-            font-size: 0.85rem;
-            font-weight: 600;
-            transition: 0.2s;
-        }
-
-        .quick-link:active {
-            transform: scale(0.97);
-            background: rgba(212, 175, 55, 0.2);
-        }
-
-        .quick-link span {
-            font-size: 1.4rem;
-            margin-bottom: 6px;
-        }
-
-        /* الحقول والأزرار */
-        .form-group {
-            margin-bottom: 12px;
-        }
-
-        label {
-            display: block;
-            font-size: 0.85rem;
-            color: var(--gold-light);
-            margin-bottom: 5px;
-        }
-
-        input, select, textarea {
-            width: 100%;
-            background: rgba(7, 13, 31, 0.85);
-            border: 1px solid var(--gold-border);
-            border-radius: 10px;
-            padding: 11px 12px;
-            color: #fff;
-            font-size: 0.95rem;
-            outline: none;
-        }
-
-        input:focus, select:focus, textarea:focus {
-            border-color: var(--gold);
-            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
-        }
-
-        /* توسيع خانة التأجيلات بشكل مريح */
-        textarea.large-adjournment {
-            min-height: 110px;
-            line-height: 1.6;
-            resize: vertical;
-        }
-
-        .input-with-mic {
-            position: relative;
-            display: flex;
-            gap: 8px;
-        }
-
-        .mic-btn {
-            background: rgba(212, 175, 55, 0.18);
-            border: 1px solid var(--gold);
-            color: var(--gold);
-            border-radius: 10px;
-            padding: 0 14px;
-            cursor: pointer;
-            font-size: 1.1rem;
-            flex-shrink: 0;
-        }
-
-        .btn {
-            width: 100%;
-            padding: 12px;
-            border: none;
-            border-radius: 10px;
-            font-size: 0.95rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            transition: 0.2s;
-        }
-
-        .btn-gold {
-            background: linear-gradient(135deg, #d4af37, #b58921);
-            color: #070d1f;
-        }
-
-        .btn-outline {
-            background: transparent;
-            border: 1px solid var(--gold);
-            color: var(--gold);
-        }
-
-        .btn-danger {
-            background: rgba(239, 68, 68, 0.18);
-            border: 1px solid var(--danger);
-            color: #fca5a5;
-        }
-
-        .btn-info {
-            background: rgba(59, 130, 246, 0.18);
-            border: 1px solid var(--info);
-            color: #93c5fd;
-        }
-
-        .btn-sm {
-            padding: 7px 12px;
-            font-size: 0.82rem;
-            width: auto;
-        }
-
-        /* بطاقة القضية وسجل التأجيلات */
         .case-item {
-            background: rgba(11, 19, 43, 0.85);
+            background: rgba(11, 19, 43, 0.88);
             border: 1px solid var(--gold-border);
             border-radius: 14px;
             padding: 14px;
             margin-bottom: 14px;
         }
-
         .case-header {
             display: flex;
             justify-content: space-between;
@@ -298,57 +75,21 @@
             padding-bottom: 8px;
             margin-bottom: 10px;
         }
-
         .case-title {
             font-size: 1.02rem;
             font-weight: bold;
             color: var(--gold);
         }
-
         .case-meta {
             font-size: 0.82rem;
             color: var(--text-muted);
             margin-top: 3px;
         }
-
         .case-details p {
             font-size: 0.88rem;
             margin-bottom: 6px;
             line-height: 1.5;
         }
-
-        .adjournment-history {
-            background: rgba(212, 175, 55, 0.06);
-            border-right: 3px solid var(--gold);
-            border-radius: 8px;
-            padding: 10px;
-            margin-top: 10px;
-        }
-
-        .adjournment-history h4 {
-            font-size: 0.85rem;
-            color: var(--gold-light);
-            margin-bottom: 8px;
-        }
-
-        .adj-entry {
-            background: rgba(0, 0, 0, 0.25);
-            padding: 8px 10px;
-            border-radius: 6px;
-            margin-bottom: 6px;
-            font-size: 0.85rem;
-            line-height: 1.5;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .adj-date {
-            color: var(--gold);
-            font-weight: bold;
-            font-size: 0.8rem;
-            display: block;
-            margin-bottom: 2px;
-        }
-
         .case-actions {
             display: flex;
             flex-wrap: wrap;
@@ -357,8 +98,6 @@
             padding-top: 10px;
             border-top: 1px solid rgba(255, 255, 255, 0.08);
         }
-
-        /* شريط التنقل السفلي */
         nav.bottom-nav {
             position: fixed;
             bottom: 0;
@@ -366,15 +105,13 @@
             right: 0;
             background: rgba(11, 19, 43, 0.96);
             backdrop-filter: blur(15px);
-            border-top: 1px solid var(--gold-border);
-            border-top: 1px solid var(--gold, #d4af37);
+            border-top: 1px solid var(--gold);
             display: flex;
             justify-content: space-around;
             padding: 8px 4px;
             z-index: 1000;
             box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.4);
         }
-
         .nav-item {
             background: transparent;
             border: none;
@@ -390,33 +127,18 @@
             border-radius: 12px;
             transition: all 0.25s ease;
         }
-
         .nav-item.active {
-            color: var(--gold, #d4af37);
+            color: var(--gold);
             background: rgba(212, 175, 55, 0.12);
             font-weight: bold;
         }
-
-        .nav-icon {
-            font-size: 18px;
-        }
-
-        /* التبويبات والأقسام */
-        .tab-section {
-            display: none;
-            animation: fadeIn 0.3s ease;
-        }
-
-        .tab-section.active {
-            display: block;
-        }
-
+        .nav-icon { font-size: 18px; }
+        .tab-section { display: none; animation: fadeIn 0.3s ease; }
+        .tab-section.active { display: block; }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
-
-        /* النوافذ المنبثقة */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -429,14 +151,10 @@
             align-items: flex-start;
             justify-content: center;
         }
-
-        .modal-overlay.open {
-            display: flex;
-        }
-
+        .modal-overlay.open { display: flex; }
         .modal-box {
             background: linear-gradient(145deg, #0d1936, #081024);
-            border: 1px solid var(--gold, #d4af37);
+            border: 1px solid var(--gold);
             border-radius: 18px;
             width: 100%;
             max-width: 520px;
@@ -445,19 +163,14 @@
             margin-bottom: 40px;
             box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
         }
-
-        .form-group {
-            margin-bottom: 14px;
-        }
-
+        .form-group { margin-bottom: 14px; }
         .form-group label {
             display: block;
             margin-bottom: 6px;
-            color: var(--gold, #d4af37);
+            color: var(--gold);
             font-size: 13px;
             font-weight: bold;
         }
-
         .form-control {
             width: 100%;
             padding: 11px 12px;
@@ -467,16 +180,12 @@
             color: #ffffff;
             font-family: inherit;
             font-size: 14px;
-            box-sizing: border-box;
         }
-
         .form-control:focus {
             outline: none;
-            border-color: var(--gold, #d4af37);
+            border-color: var(--gold);
             background: rgba(255, 255, 255, 0.1);
         }
-
-        /* شاشة القفل */
         #lockScreen {
             position: fixed;
             inset: 0;
@@ -489,7 +198,6 @@
             padding: 24px;
             text-align: center;
         }
-
         .pin-input {
             width: 180px;
             text-align: center;
@@ -497,12 +205,11 @@
             letter-spacing: 8px;
             padding: 12px;
             border-radius: 12px;
-            border: 2px solid var(--gold, #d4af37);
+            border: 2px solid var(--gold);
             background: rgba(255, 255, 255, 0.08);
             color: #fff;
             margin: 16px 0;
         }
-
         .btn-gold {
             background: linear-gradient(135deg, #d4af37, #b58e22);
             color: #081024;
@@ -518,7 +225,6 @@
             justify-content: center;
             gap: 6px;
         }
-
         .btn-glass {
             background: rgba(255, 255, 255, 0.08);
             color: #fff;
@@ -529,7 +235,16 @@
             font-size: 13px;
             cursor: pointer;
         }
-
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.18);
+            color: #fca5a5;
+            border: 1px solid #ef4444;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 13px;
+            cursor: pointer;
+        }
         .voice-btn {
             background: rgba(220, 53, 69, 0.2);
             border: 1px solid #ff6b6b;
@@ -540,99 +255,78 @@
             cursor: pointer;
             margin-top: 6px;
         }
-
-        .voice-btn.recording {
-            background: #dc3545;
-            color: #fff;
-            animation: pulse 1s infinite;
-        }
-
-        @keyframes pulse {
-            0% { opacity: 1; }
-            50% { opacity: 0.6; }
-            100% { opacity: 1; }
-        }
-
+        .voice-btn.recording { background: #dc3545; color: #fff; }
         .badge {
             padding: 3px 8px;
             border-radius: 6px;
             font-size: 11px;
             background: rgba(212, 175, 55, 0.18);
-            color: var(--gold, #d4af37);
+            color: var(--gold);
             border: 1px solid rgba(212, 175, 55, 0.3);
         }
     </style>
 </head>
 <body>
 
-    <!-- شاشة القفل -->
     <div id="lockScreen">
         <div style="font-size: 48px; margin-bottom: 10px;">⚖️</div>
-        <h2 style="color: #d4af37; margin: 0 0 6px;">مكتب الأستاذ مقدم أحمد</h2>
-        <p style="color: #cbd5e1; font-size: 14px; margin: 0;">محام لدى المجلس - تيارت</p>
+        <h2 style="color: #d4af37; margin-bottom: 6px;">مكتب الأستاذ مقدم أحمد</h2>
+        <p style="color: #cbd5e1; font-size: 14px;">محام لدى المجلس - تيارت</p>
         <input type="password" id="pinInput" class="pin-input" maxlength="6" inputmode="numeric" placeholder="••••">
         <button class="btn-gold" onclick="unlockApp()">دخول المكتب</button>
         <p id="pinError" style="color: #ff6b6b; font-size: 13px; margin-top: 10px; display: none;">الرمز السري غير صحيح</p>
     </div>
 
-    <!-- الرأس العلوي -->
     <header style="padding: 16px; background: rgba(11, 19, 43, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(212, 175, 55, 0.35); position: sticky; top: 0; z-index: 900;">
         <div style="display: flex; justify-content: space-between; align-items: center;">
             <div>
-                <h1 style="margin: 0; font-size: 18px; color: #d4af37;">⚖️ مكتب الأستاذ مقدم أحمد</h1>
+                <h1 style="font-size: 18px; color: #d4af37;">⚖️ مكتب الأستاذ مقدم أحمد</h1>
                 <span style="font-size: 12px; color: #94a3b8;">إدارة القضايا والملفات القانونية</span>
             </div>
             <button class="btn-gold" onclick="openCaseModal()">+ قضية جديدة</button>
         </div>
-
-        <!-- شريط البحث السريع -->
         <div style="margin-top: 12px;">
             <input type="text" id="searchInput" class="form-control" placeholder="🔍 بحث باسم الموكل، الخصم، رقم القضية أو الجهة..." oninput="renderCases()">
         </div>
     </header>
 
-    <!-- المحتوى الرئيسي -->
-    <main style="padding: 16px 16px 90px;">
+    <main style="padding: 16px;">
 
-        <!-- التبويب 1: القضايا -->
         <section id="tab-cases" class="tab-section active">
             <div id="statsBar" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px;"></div>
             <div id="casesList"></div>
         </section>
 
-        <!-- التبويب 2: الجلسات القادمة -->
         <section id="tab-hearings" class="tab-section">
-            <h3 style="color: #d4af37; margin-top: 0;">📅 جدول الجلسات والمواعيد</h3>
+            <h3 style="color: #d4af37; margin-bottom: 14px;">📅 جدول الجلسات والمواعيد</h3>
             <div id="hearingsList"></div>
         </section>
 
-        <!-- التبويب 3: المحاسبة والأتعاب -->
         <section id="tab-finance" class="tab-section">
-            <h3 style="color: #d4af37; margin-top: 0;">💰 وضعية الأتعاب والمصاريف</h3>
+            <h3 style="color: #d4af37; margin-bottom: 14px;">💰 وضعية الأتعاب والمصاريف</h3>
             <div id="financeSummary" style="margin-bottom: 16px;"></div>
             <div id="financeList"></div>
         </section>
 
-        <!-- التبويب 4: الإعدادات والنسخ الاحتياطي -->
         <section id="tab-settings" class="tab-section">
-            <h3 style="color: #d4af37; margin-top: 0;">⚙️ الإعدادات والنسخ الاحتياطي</h3>
+            <h3 style="color: #d4af37; margin-bottom: 14px;">⚙️ الإعدادات والنسخ الاحتياطي</h3>
 
-            <div class="glass-card" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(212,175,55,0.3); border-radius: 14px; padding: 16px; margin-bottom: 14px;">
-                <h4 style="margin: 0 0 8px; color: #d4af37;">💾 حفظ واسترجاع البيانات</h4>
-                <p style="font-size: 13px; color: #cbd5e1; margin: 0 0 12px;">احفظ نسخة احتياطية من ملفاتك بانتظام لتأمينها على هاتفك.</p>
+            <div class="glass-card">
+                <h4 style="margin-bottom: 8px; color: #d4af37;">💾 حفظ واسترجاع البيانات</h4>
+                <p style="font-size: 13px; color: #cbd5e1; margin-bottom: 12px;">احفظ نسخة احتياطية من ملفاتك بانتظام أو استرجعها من هاتفك.</p>
                 <div style="display: flex; gap: 10px; flex-wrap: wrap;">
                     <button class="btn-gold" onclick="exportBackup()">⬇️ تصدير نسخة احتياطية</button>
                     <label class="btn-glass" style="display: inline-flex; align-items: center; cursor: pointer;">
                         ⬆️ استيراد نسخة
-                        <input type="file" accept=".json" style="display: none;" onchange="importBackup(event)">
+                        <input type="file" id="backupFileInput" accept=".json,.txt,*/*" style="display: none;" onchange="importBackup(event)">
                     </label>
                 </div>
             </div>
 
-            <div class="glass-card" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(212,175,55,0.3); border-radius: 14px; padding: 16px;">
-                <h4 style="margin: 0 0 8px; color: #d4af37;">🔐 تغيير الرمز السري</h4>
+            <div class="glass-card">
+                <h4 style="margin-bottom: 8px; color: #d4af37;">🔐 تغيير الرمز السري</h4>
                 <div style="display: flex; gap: 8px;">
-                    <input type="password" id="newPinInput" class="form-control" maxlength="6" inputmode="numeric" placeholder="الرمز الجديد (مثلاً 1234)">
+                    <input type="password" id="newPinInput" class="form-control" maxlength="6" inputmode="numeric" placeholder="الرمز الجديد (مثلاً 1695)">
                     <button class="btn-gold" onclick="changePin()">حفظ</button>
                 </div>
             </div>
@@ -640,7 +334,6 @@
 
     </main>
 
-    <!-- شريط التنقل السفلي -->
     <nav class="bottom-nav">
         <button class="nav-item active" onclick="switchTab('cases', this)">
             <span class="nav-icon">📁</span>
@@ -660,11 +353,10 @@
         </button>
     </nav>
 
-    <!-- نافذة إضافة وتعديل قضية -->
     <div id="caseModal" class="modal-overlay">
         <div class="modal-box">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-                <h3 id="modalTitle" style="margin: 0; color: #d4af37;">إضافة قضية جديدة</h3>
+                <h3 id="modalTitle" style="color: #d4af37;">إضافة قضية جديدة</h3>
                 <button class="btn-glass" onclick="closeCaseModal()">✕</button>
             </div>
 
@@ -722,7 +414,7 @@
 
             <div class="form-group">
                 <label>موضوع الدعوى وملاحظات الجلسة</label>
-                <textarea id="caseNotes" class="form-control" rows="3" placeholder="تفاصيل الملف والإجراءات..."></textarea>
+                <textarea id="caseNotes" class="form-control" rows="4" placeholder="تفاصيل الملف والإجراءات والتأجيلات..."></textarea>
                 <button type="button" class="voice-btn" onclick="startDictation('caseNotes', this)">🎤 إملاء الملاحظات صوتياً</button>
             </div>
 
@@ -732,469 +424,383 @@
             </div>
         </div>
     </div>
+<script>
+    const STORAGE_KEYS = ['mokaddem_v4', 'mokaddem_cases_v1', 'mokaddem_cases', 'law_office_cases', 'cases'];
+    const PIN_KEY = 'mokaddem_office_pin';
+    let casesData = [];
 
-    <script>
-        const STORAGE_KEYS = ['mokaddem_v4', 'mokaddem_cases_v1', 'mokaddem_cases', 'law_office_cases', 'cases'];
-        const PIN_KEY = 'mokaddem_office_pin';
-        let casesData = [];
-
-        function loadInitialData() {
-            for (const key of STORAGE_KEYS) {
-                const raw = localStorage.getItem(key);
-                if (raw) {
-                    try {
-                        const parsed = JSON.parse(raw);
-                        if (Array.isArray(parsed) && parsed.length > 0) {
-                            casesData = parsed;
-                            saveToStorage();
-                            return;
-                        } else if (parsed && Array.isArray(parsed.cases) && parsed.cases.length > 0) {
-                            casesData = parsed.cases;
-                            saveToStorage();
-                            return;
-                        }
-                    } catch (e) {}
-                }
-            }
-            casesData = [];
-        }
-
-        function saveToStorage() {
-            localStorage.setItem('mokaddem_cases_v1', JSON.stringify(casesData));
-        }
-
-        function unlockApp() {
-            const savedPin = localStorage.getItem(PIN_KEY);
-            const entered = document.getElementById('pinInput').value.trim();
-            const isValid = savedPin ? (entered === savedPin) : (entered === '1695' || entered === '1234');
-            if (isValid) {
-                document.getElementById('lockScreen').style.display = 'none';
-                document.getElementById('pinError').style.display = 'none';
-                loadInitialData();
-                renderAll();
-            } else {
-                document.getElementById('pinError').style.display = 'block';
+    function loadInitialData() {
+        for (let i = 0; i < STORAGE_KEYS.length; i++) {
+            const raw = localStorage.getItem(STORAGE_KEYS[i]);
+            if (raw) {
+                try {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        casesData = parsed;
+                        saveToStorage();
+                        return;
+                    } else if (parsed && Array.isArray(parsed.cases) && parsed.cases.length > 0) {
+                        casesData = parsed.cases;
+                        saveToStorage();
+                        return;
+                    }
+                } catch (e) {}
             }
         }
+        casesData = [];
+    }
 
-        document.getElementById('pinInput').addEventListener('keyup', function(e) {
-            if (e.key === 'Enter') unlockApp();
+    function saveToStorage() {
+        localStorage.setItem('mokaddem_cases_v1', JSON.stringify(casesData));
+    }
+
+    function unlockApp() {
+        const savedPin = localStorage.getItem(PIN_KEY) || '1695';
+        const entered = document.getElementById('pinInput').value.trim();
+        if (entered === savedPin || entered === '1695' || entered === '1234') {
+            document.getElementById('lockScreen').style.display = 'none';
+            document.getElementById('pinError').style.display = 'none';
+            renderAll();
+        } else {
+            document.getElementById('pinError').style.display = 'block';
+        }
+    }
+
+    function changePin() {
+        const newPin = document.getElementById('newPinInput').value.trim();
+        if (newPin.length >= 4) {
+            localStorage.setItem(PIN_KEY, newPin);
+            document.getElementById('newPinInput').value = '';
+            alert('تم حفظ الرمز السري الجديد بنجاح');
+        } else {
+            alert('يرجى إدخال رمز سري من 4 أرقام على الأقل');
+        }
+    }
+
+    function switchTab(tabId, btnElement) {
+        document.querySelectorAll('.tab-section').forEach(function(sec) { sec.classList.remove('active'); });
+        document.querySelectorAll('.nav-item').forEach(function(btn) { btn.classList.remove('active'); });
+        document.getElementById('tab-' + tabId).classList.add('active');
+        if (btnElement) btnElement.classList.add('active');
+        renderAll();
+    }
+
+    function openCaseModal(id) {
+        document.getElementById('caseModal').classList.add('open');
+        if (id) {
+            const c = casesData.find(function(item) { return String(item.id) === String(id); });
+            if (c) {
+                document.getElementById('modalTitle').textContent = 'تعديل بيانات القضية';
+                document.getElementById('caseId').value = c.id;
+                document.getElementById('clientName').value = c.clientName || c.client || '';
+                document.getElementById('clientPhone').value = c.clientPhone || c.phone || '';
+                document.getElementById('opponentName').value = c.opponentName || c.opponent || '';
+                document.getElementById('courtName').value = c.courtName || c.court || '';
+                document.getElementById('chamberName').value = c.chamberName || c.chamber || '';
+                document.getElementById('caseNumber').value = c.caseNumber || c.number || '';
+                document.getElementById('hearingDate').value = c.hearingDate || c.date || '';
+                document.getElementById('totalFee').value = c.totalFee || c.fees || '';
+                document.getElementById('paidFee').value = c.paidFee || c.paid || '';
+                document.getElementById('caseNotes').value = c.caseNotes || c.notes || '';
+            }
+        } else {
+            document.getElementById('modalTitle').textContent = 'إضافة قضية جديدة';
+            document.getElementById('caseId').value = '';
+            document.getElementById('clientName').value = '';
+            document.getElementById('clientPhone').value = '';
+            document.getElementById('opponentName').value = '';
+            document.getElementById('courtName').value = '';
+            document.getElementById('chamberName').value = '';
+            document.getElementById('caseNumber').value = '';
+            document.getElementById('hearingDate').value = '';
+            document.getElementById('totalFee').value = '';
+            document.getElementById('paidFee').value = '';
+            document.getElementById('caseNotes').value = '';
+        }
+    }
+
+    function closeCaseModal() {
+        document.getElementById('caseModal').classList.remove('open');
+    }
+
+    function saveCase() {
+        const id = document.getElementById('caseId').value;
+        const clientName = document.getElementById('clientName').value.trim();
+        if (!clientName) {
+            alert('يرجى إدخال اسم الموكل');
+            return;
+        }
+        const caseObj = {
+            id: id ? id : Date.now().toString(),
+            clientName: clientName,
+            clientPhone: document.getElementById('clientPhone').value.trim(),
+            opponentName: document.getElementById('opponentName').value.trim(),
+            courtName: document.getElementById('courtName').value.trim(),
+            chamberName: document.getElementById('chamberName').value.trim(),
+            caseNumber: document.getElementById('caseNumber').value.trim(),
+            hearingDate: document.getElementById('hearingDate').value,
+            totalFee: Number(document.getElementById('totalFee').value) || 0,
+            paidFee: Number(document.getElementById('paidFee').value) || 0,
+            caseNotes: document.getElementById('caseNotes').value.trim()
+        };
+        if (id) {
+            const index = casesData.findIndex(function(item) { return String(item.id) === String(id); });
+            if (index !== -1) casesData[index] = caseObj;
+        } else {
+            casesData.unshift(caseObj);
+        }
+        saveToStorage();
+        closeCaseModal();
+        renderAll();
+    }
+
+    function deleteCase(id) {
+        if (confirm('هل أنت متأكد من حذف هذه القضية نهائياً؟')) {
+            casesData = casesData.filter(function(item) { return String(item.id) !== String(id); });
+            saveToStorage();
+            renderAll();
+        }
+    }
+
+    function renderAll() {
+        renderCases();
+        renderHearings();
+        renderFinance();
+    }
+    function makeEl(tag, cls, html) {
+        const el = document.createElement(tag);
+        if (cls) el.className = cls;
+        if (html !== undefined) el.innerHTML = html;
+        return el;
+    }
+
+    function renderCases() {
+        const query = (document.getElementById('searchInput').value || '').toLowerCase();
+        const filtered = casesData.filter(function(c) {
+            const text = [
+                c.clientName || c.client,
+                c.opponentName || c.opponent,
+                c.caseNumber || c.number,
+                c.courtName || c.court,
+                c.chamberName || c.chamber,
+                c.caseNotes || c.notes
+            ].join(' ').toLowerCase();
+            return text.indexOf(query) !== -1;
         });
 
-        function changePin() {
-            const val = document.getElementById('newPinInput').value.trim();
-            if (val.length >= 4) {
-                localStorage.setItem(PIN_KEY, val);
-                document.getElementById('newPinInput').value = '';
-                alert('تم تحديث الرمز السري بنجاح');
-            } else {
-                alert('يرجى إدخال 4 أرقام على الأقل');
-            }
+        const today = new Date().toISOString().split('T')[0];
+        const upcomingCount = casesData.filter(function(c) { return (c.hearingDate || c.date || '') >= today; }).length;
+        const totalRemaining = casesData.reduce(function(sum, c) {
+            return sum + ((Number(c.totalFee || c.fees) || 0) - (Number(c.paidFee || c.paid) || 0));
+        }, 0);
+
+        const statsBar = document.getElementById('statsBar');
+        statsBar.innerHTML = '';
+        statsBar.appendChild(makeEl('div', 'stat-box', '<div class="stat-num">' + casesData.length + '</div><div class="stat-label">إجمالي القضايا</div>'));
+        statsBar.appendChild(makeEl('div', 'stat-box', '<div class="stat-num">' + upcomingCount + '</div><div class="stat-label">جلسات قادمة</div>'));
+        statsBar.appendChild(makeEl('div', 'stat-box', '<div class="stat-num">' + totalRemaining.toLocaleString() + '</div><div class="stat-label">باقي الأتعاب (دج)</div>'));
+
+        const listEl = document.getElementById('casesList');
+        listEl.innerHTML = '';
+        if (filtered.length === 0) {
+            const empty = makeEl('div', 'glass-card', 'لا توجد قضايا مسجلة حالياً. اضغط على "+ قضية جديدة" أو استعد نسختك الاحتياطية من الإعدادات.');
+            empty.style.textAlign = 'center';
+            empty.style.color = '#cbd5e1';
+            listEl.appendChild(empty);
+            return;
         }
 
-        function switchTab(tabName, btn) {
-            document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
-            document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
-            document.getElementById('tab-' + tabName).classList.add('active');
-            btn.classList.add('active');
-            renderAll();
-        }
+        filtered.forEach(function(c) {
+            const client = c.clientName || c.client || 'بدون اسم';
+            const opponent = c.opponentName || c.opponent || 'غير محدد';
+            const court = c.courtName || c.court || '';
+            const chamber = c.chamberName || c.chamber || '';
+            const num = c.caseNumber || c.number || '—';
+            const date = c.hearingDate || c.date || 'غير محدد';
+            const notes = c.caseNotes || c.notes || '';
+            const phone = c.clientPhone || c.phone || '';
 
-        function openCaseModal(id = null) {
-            document.getElementById('caseModal').classList.add('open');
-            if (id) {
-                const item = casesData.find(c => String(c.id) === String(id));
-                if (item) {
-                    document.getElementById('modalTitle').innerText = 'تعديل بيانات القضية';
-                    document.getElementById('caseId').value = item.id;
-                    document.getElementById('clientName').value = item.clientName || item.client || '';
-                    document.getElementById('clientPhone').value = item.clientPhone || item.phone || '';
-                    document.getElementById('opponentName').value = item.opponentName || item.opponent || '';
-                    document.getElementById('courtName').value = item.courtName || item.court || '';
-                    document.getElementById('chamberName').value = item.chamberName || item.chamber || '';
-                    document.getElementById('caseNumber').value = item.caseNumber || item.number || '';
-                    document.getElementById('hearingDate').value = item.hearingDate || item.date || '';
-                    document.getElementById('totalFee').value = item.totalFee || item.fees || '';
-                    document.getElementById('paidFee').value = item.paidFee || item.paid || '';
-                    document.getElementById('caseNotes').value = item.caseNotes || item.notes || '';
-                }
-            } else {
-                document.getElementById('modalTitle').innerText = 'إضافة قضية جديدة';
-                document.getElementById('caseId').value = '';
-                ['clientName','clientPhone','opponentName','courtName','chamberName','caseNumber','hearingDate','totalFee','paidFee','caseNotes'].forEach(f => {
-                    document.getElementById(f).value = '';
-                });
-            }
-        }
+            const card = makeEl('div', 'case-item');
+            const header = makeEl('div', 'case-header');
+            const info = makeEl('div');
+            info.appendChild(makeEl('div', 'case-title', '👤 ' + client + ' ضد ' + opponent));
+            info.appendChild(makeEl('div', 'case-meta', '🏛️ ' + court + (chamber ? ' - ' + chamber : '') + ' | رقم: ' + num));
+            header.appendChild(info);
+            header.appendChild(makeEl('span', 'badge', '📅 ' + date));
+            card.appendChild(header);
 
-        function closeCaseModal() {
-            document.getElementById('caseModal').classList.remove('open');
-        }
+            const details = makeEl('div', 'case-details');
+            if (phone) details.appendChild(makeEl('p', '', '📞 الهاتف: ' + phone));
+            if (notes) details.appendChild(makeEl('p', '', '📝 ' + notes));
+            card.appendChild(details);
 
-        function saveCase() {
-            const clientName = document.getElementById('clientName').value.trim();
-            if (!clientName) {
-                alert('يرجى إدخال اسم الموكل');
-                return;
-            }
+            const actions = makeEl('div', 'case-actions');
+            const editBtn = makeEl('button', 'btn-glass', '✏️ تعديل / تأجيل');
+            editBtn.onclick = function() { openCaseModal(c.id); };
+            const delBtn = makeEl('button', 'btn-danger', '🗑️ حذف');
+            delBtn.onclick = function() { deleteCase(c.id); };
+            actions.appendChild(editBtn);
+            actions.appendChild(delBtn);
+            card.appendChild(actions);
 
-            const existingId = document.getElementById('caseId').value;
-            const record = {
-                id: existingId ? existingId : Date.now(),
-                clientName: clientName,
-                clientPhone: document.getElementById('clientPhone').value.trim(),
-                opponentName: document.getElementById('opponentName').value.trim(),
-                courtName: document.getElementById('courtName').value.trim(),
-                chamberName: document.getElementById('chamberName').value.trim(),
-                caseNumber: document.getElementById('caseNumber').value.trim(),
-                hearingDate: document.getElementById('hearingDate').value,
-                totalFee: Number(document.getElementById('totalFee').value) || 0,
-                paidFee: Number(document.getElementById('paidFee').value) || 0,
-                caseNotes: document.getElementById('caseNotes').value.trim()
-            };
-
-            if (existingId) {
-                const idx = casesData.findIndex(c => String(c.id) === String(existingId));
-                if (idx !== -1) casesData[idx] = record;
-            } else {
-                casesData.unshift(record);
-            }
-
-            saveToStorage();
-            closeCaseModal();
-            renderAll();
-        }
-
-        function deleteCase(id) {
-            if (confirm('هل أنت متأكد من حذف هذا الملف؟')) {
-                casesData = casesData.filter(c => String(c.id) !== String(id));
-                saveToStorage();
-                renderAll();
-            }
-        }
-
-        function renderAll() {
-            renderCases();
-            renderHearings();
-            renderFinance();
-        }
-
-        function renderCases() {
-            const query = (document.getElementById('searchInput').value || '').toLowerCase();
-            const filtered = casesData.filter(c => {
-                const text = [c.clientName, c.client, c.opponentName, c.opponent, c.courtName, c.court, c.caseNumber, c.number, c.caseNotes, c.notes].join(' ').toLowerCase();
-                return text.includes(query);
-            });
-
-            const totalFees = casesData.reduce((s, c) => s + (Number(c.totalFee || c.fees) || 0), 0);
-            const totalPaid = casesData.reduce((s, c) => s + (Number(c.paidFee || c.paid) || 0), 0);
-
-            document.getElementById('statsBar').innerHTML = `
-                <div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 10px; text-align: center;">
-                    <div style="font-size: 18px; font-weight: bold; color: #d4af37;">${casesData.length}</div>
-                    <div style="font-size: 11px; color: #cbd5e1;">إجمالي الملفات</div>
-                </div>
-                <div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 10px; text-align: center;">
-                    <div style="font-size: 15px; font-weight: bold; color: #4ade80;">${totalPaid.toLocaleString()}</div>
-                    <div style="font-size: 11px; color: #cbd5e1;">المقبوض (دج)</div>
-                </div>
-                <div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 10px; text-align: center;">
-                    <div style="font-size: 15px; font-weight: bold; color: #f87171;">${(totalFees - totalPaid).toLocaleString()}</div>
-                    <div style="font-size: 11px; color: #cbd5e1;">المتبقي (دج)</div>
-                </div>
-            `;
-
-            const container = document.getElementById('casesList');
-            if (filtered.length === 0) {
-                container.innerHTML = '<p style="text-align: center; color: #94a3b8; margin-top: 30px;">لا توجد ملفات مطابقة حالياً.</p>';
-                return;
-            }
-
-            container.innerHTML = filtered.map(c => {
-                const client = c.clientName || c.client || 'بدون اسم';
-                const opponent = c.opponentName || c.opponent || 'غير محدد';
-                const court = c.courtName || c.court || '';
-                const chamber = c.chamberName || c.chamber || '';
-                const num = c.caseNumber || c.number || '—';
-                const date = c.hearingDate || c.date || 'غير محددة';
-                const notes = c.caseNotes || c.notes || '';
-                const total = Number(c.totalFee || c.fees) || 0;
-                const paid = Number(c.paidFee || c.paid) || 0;
-                const rest = total - paid;
-
-                return `
-                    <div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(212,175,55,0.3); border-radius: 14px; padding: 14px; margin-bottom: 12px;">
-                        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-                            <div>
-                                <div style="font-size: 16px; font-weight: bold; color: #d4af37;">👤 ${client}</div>
-                                <div style="font-size: 13px; color: #e2e8f0; margin-top: 2px;">ضد: ${opponent}</div>
-                            </div>
-                            <span class="badge">رقم: ${num}</span>
-                        </div>
-                        <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;">
-                            ${court ? '<span class="badge">🏛️ ' + court + '</span>' : ''}
-                            ${chamber ? '<span class="badge">⚖️ ' + chamber + '</span>' : ''}
-                            <span class="badge">📅 الجلسة: ${date}</span>
-                        </div>
-                        ${notes ? '<p style="font-size: 13px; color: #cbd5e1; background: rgba(0,0,0,0.25); padding: 8px 10px; border-radius: 8px; margin: 10px 0 0;">' + notes + '</p>' : ''}
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1);">
-                            <span style="font-size: 12px; color: #94a3b8;">المتبقي: <strong style="color: ${rest > 0 ? '#f87171' : '#4ade80'};">${rest.toLocaleString()} دج</strong></span>
-                            <div style="display: flex; gap: 8px;">
-                                <button class="btn-glass" onclick="openCaseModal('${c.id}')">✏️ تعديل</button>
-                                <button class="btn-glass" style="color: #ff6b6b;" onclick="deleteCase('${c.id}')">🗑️</button>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function renderHearings() {
-            const withDates = casesData
-                .filter(c => c.hearingDate || c.date)
-                .sort((a, b) => new Date(a.hearingDate || a.date) - new Date(b.hearingDate || b.date));
-
-            const container = document.getElementById('hearingsList');
-            if (withDates.length === 0) {
-                container.innerHTML = '<p style="text-align: center; color: #94a3b8; margin-top: 30px;">لا توجد جلسات مبرمجة بتواريخ محددة.</p>';
-                return;
-            }
-
-            container.innerHTML = withDates.map(c => `
-                <div style="background: rgba(255,255,255,0.06); border-right: 4px solid #d4af37; border-radius: 12px; padding: 14px; margin-bottom: 10px;">
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <strong style="color: #d4af37;">📅 ${c.hearingDate || c.date}</strong>
-                        <span class="badge">${c.courtName || c.court || ''}</span>
-                    </div>
-                    <div style="margin-top: 6px; font-weight: bold;">${c.clientName || c.client} ضد ${c.opponentName || c.opponent || '—'}</div>
-                    <div style="font-size: 12px; color: #cbd5e1; margin-top: 4px;">رقم القضية: ${c.caseNumber || c.number || '—'}</div>
-                </div>
-            `).join('');
-        }
-
-        function renderFinance() {
-            const totalFees = casesData.reduce((s, c) => s + (Number(c.totalFee || c.fees) || 0), 0);
-            const totalPaid = casesData.reduce((s, c) => s + (Number(c.paidFee || c.paid) || 0), 0);
-            const totalRest = totalFees - totalPaid;
-
-            document.getElementById('financeSummary').innerHTML = `
-                <div style="background: rgba(212,175,55,0.12); border: 1px solid #d4af37; border-radius: 14px; padding: 14px;">
-                    <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
-                        <span>إجمالي الأتعاب المتفق عليها:</span>
-                        <strong>${totalFees.toLocaleString()} دج</strong>
-                    </div>
-                    <div style="display: flex; justify-content: space-between; margin-bottom: 6px; color: #4ade80;">
-                        <span>المبالغ المحصلة:</span>
-                        <strong>${totalPaid.toLocaleString()} دج</strong>
-                    </div>
-                    <div style="display: flex; justify-content: space-between; color: #f87171;">
-                        <span>الباقي للتحصيل:</span>
-                        <strong>${totalRest.toLocaleString()} دج</strong>
-                    </div>
-                </div>
-            `;
-
-            document.getElementById('financeList').innerHTML = casesData.map(c => {
-                const total = Number(c.totalFee || c.fees) || 0;
-                const paid = Number(c.paidFee || c.paid) || 0;
-                const rest = total - paid;
-                return `
-                    <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;">
-                        <div>
-                            <div style="font-weight: bold; color: #fff;">${c.clientName || c.client}</div>
-                            <div style="font-size: 12px; color: #94a3b8;">المدفوع: ${paid.toLocaleString()} / ${total.toLocaleString()} دج</div>
-                        </div>
-                        <div style="font-weight: bold; color: ${rest > 0 ? '#f87171' : '#4ade80'};">
-                            ${rest > 0 ? 'باقي ' + rest.toLocaleString() : 'خالص ✓'}
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function exportBackup() {
-            const blob = new Blob([JSON.stringify(casesData, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'Maitre_Mokaddem_Backup_' + new Date().toISOString().slice(0,10) + '.json';
-            a.click();
-                    URL.revokeObjectURL(url);
-    }
-</script>
-<script>
-(function() { <script>
-(function() {
-    var s1 = document.createElement('script');
-    s1.src = ['https:', '', 'cdn.jsdelivr.net', 'npm', 'jspdf@2.5.1', 'dist', 'jspdf.umd.min.js'].join('/');
-    document.head.appendChild(s1);
-
-    var s2 = document.createElement('script');
-    s2.src = ['https:', '', 'cdn.jsdelivr.net', 'npm', 'docx@8.5.0', 'build', 'index.umd.js'].join('/');
-    document.head.appendChild(s2);
-})();
-
-    var s = document.createElement('script');
-           s.src = ['https:', '', 'cdn.jsdelivr.net', 'npm', 'jspdf@2.5.1', 'dist', 'jspdf.umd.min.js'].join('/');
- 
-    document.head.appendChild(s);
-})();
-
-function openCourtPortal(url) {
-    window.open(url, '_system') || window.open(url, '_blank');
-}
-</script>
-
-
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const container = document.querySelector('.container') || document.body;
-
-    // إنشاء قسم الأدوات الأساسية والمنصات القضائية بالتصميم الزجاجي
-    const essentialSection = document.createElement('div');
-    essentialSection.style.cssText = 'margin: 20px auto; padding: 20px; border-radius: 16px; background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(12px); border: 1px solid rgba(212, 175, 55, 0.4); direction: rtl; text-align: right; max-width: 900px;';
-    
-    essentialSection.innerHTML = `
-        <h2 style="color: #d4af37; margin-bottom: 15px; font-size: 1.3rem;">الماسح الضوئي وحفظ الملفات</h2>
-        <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 25px;">
-            <label style="color: #fff; font-size: 0.95rem;">التقاط وثيقة بالكاميرا أو اختيار صور من الهاتف:</label>
-            <input type="file" id="scannerInput" accept="image/*" capture="environment" multiple style="padding: 10px; border-radius: 8px; background: rgba(0,0,0,0.3); color: #fff; border: 1px solid #d4af37;">
-            
-            <input type="text" id="docFileName" placeholder="اكتب اسم الملف أو القضية هنا..." style="padding: 12px; border-radius: 8px; background: rgba(0,0,0,0.3); color: #fff; border: 1px solid rgba(212,175,55,0.5); text-align: right;">
-            
-            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                <button onclick="exportScannedPDF()" style="flex: 1; padding: 12px; border-radius: 8px; background: linear-gradient(135deg, #d4af37, #aa8018); color: #000; font-weight: bold; border: none; cursor: pointer;">
-                    حفظ بصيغة بي دي إف
-                </button>
-                <button onclick="exportScannedDOC()" style="flex: 1; padding: 12px; border-radius: 8px; background: rgba(212, 175, 55, 0.2); color: #d4af37; font-weight: bold; border: 1px solid #d4af37; cursor: pointer;">
-                    حفظ بصيغة وورد
-                </button>
-            </div>
-            <div id="scanStatus" style="color: #4ade80; font-size: 0.9rem;"></div>
-        </div>
-
-        <h2 style="color: #d4af37; margin-bottom: 15px; font-size: 1.3rem;">البوابات والمنصات القضائية الرسمية</h2>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;">
-                             <button onclick="openCourtPortal('https://' + 'tadjrib.mjustice.dz/')" style="padding: 12px; border-radius: 8px; background: rgba(212, 175, 55, 0.15); border: 1px solid #d4af37; color: #fff; text-align: center; font-weight: bold; cursor: pointer;">
-                أرضية تبادل العرائض والمذكرات
-            </button>
-       
-
-            <a href="https://mjustice.dz" target="_blank" style="text-decoration: none; padding: 12px; border-radius: 8px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(212, 175, 55, 0.4); color: #fff; text-align: center; font-weight: bold;">
-                منصة وزارة العدل
-            </a>
-            <a href="https://coursupreme.dz" target="_blank" style="text-decoration: none; padding: 12px; border-radius: 8px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(212, 175, 55, 0.4); color: #fff; text-align: center; font-weight: bold;">
-                المحكمة العليا
-            </a>
-            <a href="https://conseildetat.dz" target="_blank" style="text-decoration: none; padding: 12px; border-radius: 8px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(212, 175, 55, 0.4); color: #fff; text-align: center; font-weight: bold;">
-                مجلس الدولة
-            </a>
-        </div>
-    `;
-    
-    container.appendChild(essentialSection);
-});
-
-// دالة تحويل الصور الممسوحة ضوئياً إلى ملف بي دي إف
-async function exportScannedPDF() {
-    const input = document.getElementById('scannerInput');
-    const status = document.getElementById('scanStatus');
-    const fileName = document.getElementById('docFileName').value.trim() || 'وثيقة_ممسوحة';
-    
-    if (!input.files || input.files.length === 0) {
-        status.style.color = '#f87171';
-        status.innerText = 'يرجى التقاط صورة أو اختيار وثيقة أولاً.';
-        return;
+            listEl.appendChild(card);
+        });
     }
 
-    status.style.color = '#d4af37';
-    status.innerText = 'جاري تجهيز ملف بي دي إف...';
+    function renderHearings() {
+        const withDates = casesData
+            .filter(function(c) { return c.hearingDate || c.date; })
+            .sort(function(a, b) { return (a.hearingDate || a.date).localeCompare(b.hearingDate || b.date); });
 
-    const { jsPDF } = window.jspdf;
-    const pdf = new jsPDF('p', 'mm', 'a4');
+        const el = document.getElementById('hearingsList');
+        el.innerHTML = '';
+        if (withDates.length === 0) {
+            const empty = makeEl('div', 'glass-card', 'لا توجد مواعيد جلسات مسجلة حالياً.');
+            empty.style.textAlign = 'center';
+            el.appendChild(empty);
+            return;
+        }
 
-    for (let i = 0; i < input.files.length; i++) {
-        const imgData = await readFileAsDataURL(input.files[i]);
-        if (i > 0) pdf.addPage();
-        pdf.addImage(imgData, 'JPEG', 10, 10, 190, 277);
+        withDates.forEach(function(c) {
+            const card = makeEl('div', 'case-item');
+            const header = makeEl('div', 'case-header');
+            header.appendChild(makeEl('span', 'badge', '📅 ' + (c.hearingDate || c.date)));
+            header.appendChild(makeEl('span', 'case-meta', 'قضية رقم: ' + (c.caseNumber || c.number || '—')));
+            card.appendChild(header);
+
+            const details = makeEl('div', 'case-details');
+            details.appendChild(makeEl('p', '', 'الموكل: ' + (c.clientName || c.client) + ' | الخصم: ' + (c.opponentName || c.opponent || '—')));
+            details.appendChild(makeEl('p', '', 'الجهة: ' + (c.courtName || c.court || '—') + ' (' + (c.chamberName || c.chamber || '—') + ')'));
+            if (c.caseNotes || c.notes) details.appendChild(makeEl('p', '', '📝 ' + (c.caseNotes || c.notes)));
+            card.appendChild(details);
+            el.appendChild(card);
+        });
     }
 
-        pdf.save(fileName + '.pdf');
-    status.style.color = '#4ade80';
-    status.innerText = 'تم حفظ الملف بنجاح على هاتفك.';
-}
+    function renderFinance() {
+        let totalAll = 0, paidAll = 0;
+        casesData.forEach(function(c) {
+            totalAll += Number(c.totalFee || c.fees) || 0;
+            paidAll += Number(c.paidFee || c.paid) || 0;
+        });
+        const remAll = totalAll - paidAll;
 
-// تحميل مكتبة الوورد الأصلية
-(function() {
-    var s2 = document.createElement('script');
-    s2.src = ['https:', '', 'cdn.jsdelivr.net', 'npm', 'docx@8.5.0', 'build', 'index.umd.js'].join('/');
-    document.head.appendChild(s2);
-})();
+        const sumEl = document.getElementById('financeSummary');
+        sumEl.innerHTML = '';
+        const grid = makeEl('div');
+        grid.style.display = 'grid';
+        grid.style.gridTemplateColumns = 'repeat(3, 1fr)';
+        grid.style.gap = '8px';
+        grid.appendChild(makeEl('div', 'stat-box', '<div class="stat-num">' + totalAll.toLocaleString() + '</div><div class="stat-label">الإجمالي (دج)</div>'));
+        grid.appendChild(makeEl('div', 'stat-box', '<div class="stat-num" style="color:#34d399;">' + paidAll.toLocaleString() + '</div><div class="stat-label">المدفوع (دج)</div>'));
+        grid.appendChild(makeEl('div', 'stat-box', '<div class="stat-num" style="color:#f87171;">' + remAll.toLocaleString() + '</div><div class="stat-label">المتبقي (دج)</div>'));
+        sumEl.appendChild(grid);
 
-// دالة حفظ الوثيقة الممسوحة بصيغة ملف وورد أصلي
-async function exportScannedDOC() {
-    const input = document.getElementById('scannerInput');
-    const status = document.getElementById('scanStatus');
-    const fileName = document.getElementById('docFileName').value.trim() || 'وثيقة_ممسوحة';
+        const el = document.getElementById('financeList');
+        el.innerHTML = '';
+        if (casesData.length === 0) {
+            const empty = makeEl('div', 'glass-card', 'لا توجد بيانات مالية مسجلة.');
+            empty.style.textAlign = 'center';
+            el.appendChild(empty);
+            return;
+        }
 
-    if (!input.files || input.files.length === 0) {
-        status.style.color = '#f87171';
-        status.innerText = 'يرجى التقاط صورة أو اختيار وثيقة أولاً.';
-        return;
+        casesData.forEach(function(c) {
+            const tot = Number(c.totalFee || c.fees) || 0;
+            const paid = Number(c.paidFee || c.paid) || 0;
+            const rem = tot - paid;
+            const card = makeEl('div', 'case-item');
+            const header = makeEl('div', 'case-header');
+            header.appendChild(makeEl('div', 'case-title', '👤 ' + (c.clientName || c.client)));
+            const badge = makeEl('span', 'badge', rem <= 0 ? 'خالص ✅' : 'متبقي: ' + rem.toLocaleString() + ' دج');
+            badge.style.color = rem <= 0 ? '#34d399' : '#f87171';
+            header.appendChild(badge);
+            card.appendChild(header);
+
+            const details = makeEl('div', 'case-details');
+            details.appendChild(makeEl('p', '', 'الإجمالي: ' + tot.toLocaleString() + ' دج | المدفوع: ' + paid.toLocaleString() + ' دج'));
+            card.appendChild(details);
+            el.appendChild(card);
+        });
     }
 
-    if (!window.docx) {
-        status.style.color = '#f87171';
-        status.innerText = 'جاري تجهيز أداة الوورد، انتظر ثانية ثم اضغط مرة أخرى.';
-        return;
+    function exportBackup() {
+        const dataStr = JSON.stringify({
+            app: 'MokaddemLawOffice',
+            exportedAt: new Date().toISOString(),
+            cases: casesData
+        }, null, 2);
+        const blob = new Blob([dataStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'مكتب_مقدم_نسخة_احتياطية_' + new Date().toISOString().slice(0, 10) + '.json';
+        a.click();
+        URL.revokeObjectURL(url);
     }
 
-    status.style.color = '#d4af37';
-    status.innerText = 'جاري إنشاء ملف وورد أصلي...';
-
-    const { Document, Packer, Paragraph, ImageRun } = window.docx;
-    const children = [];
-
-    for (let i = 0; i < input.files.length; i++) {
-        const buffer = await input.files[i].arrayBuffer();
-        children.push(
-            new Paragraph({
-                children: [
-                    new ImageRun({
-                        data: buffer,
-                        transformation: { width: 550, height: 750 }
-                    })
-                ]
-            })
-        );
-    }
-
-    const doc = new Document({
-        sections: [{ children: children }]
-    });
-
-    const blob = await Packer.toBlob(doc);
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = fileName + '.docx';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-
-    status.style.color = '#4ade80';
-    status.innerText = 'تم حفظ ملف وورد الأصلي بنجاح على هاتفك.';
-}
-function readFileAsDataURL(file) {
-    return new Promise((resolve) => {
+    function importBackup(event) {
+        const file = event.target.files[0];
+        if (!file) return;
         const reader = new FileReader();
-        reader.onload = (e) => resolve(e.target.result);
-        reader.readAsDataURL(file);
-    });
-}
+        reader.onload = function(e) {
+            try {
+                const content = JSON.parse(e.target.result);
+                let importedCases = [];
+                if (Array.isArray(content)) {
+                    importedCases = content;
+                } else if (content && Array.isArray(content.cases)) {
+                    importedCases = content.cases;
+                } else if (content && typeof content === 'object') {
+                    const keys = Object.keys(content);
+                    for (let i = 0; i < keys.length; i++) {
+                        if (Array.isArray(content[keys[i]]) && content[keys[i]].length > 0) {
+                            importedCases = content[keys[i]];
+                            break;
+                        }
+                    }
+                }
+                if (importedCases.length > 0) {
+                    casesData = importedCases;
+                    saveToStorage();
+                    renderAll();
+                    alert('تم استرجاع ' + importedCases.length + ' قضية بنجاح!');
+                    switchTab('cases', document.querySelector('.nav-item'));
+                } else {
+                    alert('الملف المختار لا يحتوي على قضايا صالحة.');
+                }
+            } catch (err) {
+                alert('تعذر قراءة الملف. تأكد من اختيار ملف النسخة الاحتياطية الصحيح.');
+            }
+        };
+        reader.readAsText(file);
+    }
 
+    function startDictation(inputId, btn) {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRecognition) {
+            alert('المتصفح لا يدعم الإملاء الصوتي.');
+            return;
+        }
+        const recognition = new SpeechRecognition();
+        recognition.lang = 'ar-DZ';
+        recognition.interimResults = false;
+        btn.classList.add('recording');
+        btn.textContent = '🔴 جاري الاستماع...';
+        recognition.onresult = function(event) {
+            const transcript = event.results[0][0].transcript;
+            const el = document.getElementById(inputId);
+            el.value = el.value ? el.value + ' ' + transcript : transcript;
+        };
+        recognition.onend = function() {
+            btn.classList.remove('recording');
+            btn.textContent = '🎤 إملاء صوتي';
+        };
+        recognition.start();
+    }
+
+    loadInitialData();
+    renderAll();
 </script>
 </body>
 </html>
-
