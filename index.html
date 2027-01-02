@@ -806,7 +806,14 @@
             card.appendChild(header);
 
             const details = makeEl('div', 'case-details');
-            if (phone) details.appendChild(makeEl('p', 'c-black', '📞 <b>الهاتف:</b> ' + phone));
+            if (phone) {
+    details.appendChild(makeEl('p', 'c-black',
+        '📞 <b>الهاتف:</b> ' +
+        '<a href="tel:' + phone + '" class="c-blue" style="font-weight:bold;">' + phone + '</a> ' +
+        '<a href="tel:' + phone + '" class="btn btn-green" style="padding:3px 10px; font-size:12px;">📞 اتصال</a>'
+    ));
+}
+
             if (notes) details.appendChild(makeEl('p', 'c-black', '📝 <b>الموضوع والتأجيلات:</b> ' + notes));
             if (verdict) details.appendChild(makeEl('div', 'verdict-box', '⚖️ منطوق الحكم: ' + verdict));
             details.appendChild(makeEl('p', '', '<span class="c-black"><b>الأتعاب:</b> ' + tot.toLocaleString() + '</span> | <span class="c-green"><b>المدفوع:</b> ' + paid.toLocaleString() + '</span> | <span class="c-red"><b>الباقي:</b> ' + rem.toLocaleString() + ' دج</span>'));
